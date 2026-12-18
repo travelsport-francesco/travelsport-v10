@@ -1193,9 +1193,21 @@ const packages = [
 {name:"packagePremium", ticket:300, transport:160, hotel:240, breakfast:true}
 ];
 let selectedPackage = 0;
-const renderPackages = () => {
+const updatePackageSummary = () => {
 const count = Math.max(1, Math.min(9, Number.parseInt(travelersInput.value,10) || 1));
-travelersInput.value = String(count);
+const chosen = packages[selectedPackage];
+const perPerson = chosen.ticket + chosen.transport + chosen.hotel;
+packageSummary.replaceChildren();
+packageSummary.append(document.createTextNode(t("packageSelected")+": "+t(chosen.name)+" — "+t("packageTotal")+" "+count+" "+t("packagePeople")+": "));
+const total = document.createElement("strong");
+total.textContent = (perPerson * count).toLocaleString() + " €";
+packageSummary.appendChild(total);
+const note = document.createElement("div");
+note.style.cssText = "margin-top:6px;font-size:11px;color:#d9e0e5";
+note.textContent = t("packageDisclaimer");
+packageSummary.appendChild(note);
+};
+const renderPackages = () => {
 packageOptions.replaceChildren();
 packages.forEach((pack,index) => {
 const card = document.createElement("article");
@@ -1231,19 +1243,10 @@ content.append(top,details,price,choose);
 card.append(photo,content);
 packageOptions.appendChild(card);
 });
-const chosen=packages[selectedPackage];
-const perPerson=chosen.ticket+chosen.transport+chosen.hotel;
-packageSummary.textContent = t("packageSelected")+": "+t(chosen.name)+" — "+t("packageTotal")+" "+count+" "+t("packagePeople")+": ";
-const total=document.createElement("strong");
-total.textContent=(perPerson*count).toLocaleString()+" €";
-packageSummary.appendChild(total);
-const note=document.createElement("div");
-note.style.cssText="margin-top:6px;font-size:11px;color:#d9e0e5";
-note.textContent=t("packageDisclaimer");
-packageSummary.appendChild(note);
+updatePackageSummary();
 };
-travelersInput.addEventListener("input", renderPackages);
-travelersInput.addEventListener("change", renderPackages);
+travelersInput.oninput = updatePackageSummary;
+travelersInput.onchange = updatePackageSummary;
 renderPackages();
 subtitle.textContent = eventTitle + (place ? " • " + place : "") + (dateText ? " • " + dateText : "");
 links.replaceChildren();

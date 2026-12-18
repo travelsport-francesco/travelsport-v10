@@ -1288,7 +1288,7 @@ container.appendChild(card);
 // =====================================
 // PHOTOS DES STADES ET CIRCUITS
 // =====================================
-function addVenuePhoto(card, venue, fallbackEmoji, city="", country="", kind="stadium") {
+async function addVenuePhoto(card, venue, fallbackEmoji, city="", country="", kind="stadium") {
 const fallback=document.createElement("div");
 fallback.className="event-photo-fallback";
 fallback.textContent=fallbackEmoji;

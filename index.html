@@ -537,6 +537,43 @@ footer strong { color:#e4c995;letter-spacing:2px; }
   *,*::before,*::after { scroll-behavior:auto!important;transition:none!important; }
 }
 
+
+/* Accueil : présentation et bénéfices */
+.home-intro {
+  max-width:1240px;margin:34px auto 28px;padding:0 20px;
+  background:transparent;box-shadow:none;
+}
+.home-intro-inner {
+  padding:34px;border:1px solid rgba(199,166,106,.28);border-radius:24px;
+  background:linear-gradient(135deg,#fffdf8 0%,#f8f4eb 100%);
+  box-shadow:0 16px 42px rgba(8,21,34,.06);
+}
+.home-intro-heading {max-width:760px;margin:0 auto 26px;text-align:center;}
+.home-eyebrow {color:#a8864b;font-size:11px;font-weight:800;letter-spacing:2px;}
+.home-intro-heading h2 {
+  margin:12px 0;color:#081522;font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(25px,3vw,36px);line-height:1.18;
+}
+.home-intro-heading p {margin:0;color:#65717b;font-size:15px;line-height:1.7;}
+.home-benefits {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.home-benefit {
+  padding:22px 20px;background:rgba(255,255,255,.82);
+  border:1px solid rgba(8,21,34,.07);border-radius:17px;
+}
+.home-benefit-icon {
+  display:inline-grid;place-items:center;width:42px;height:42px;
+  border-radius:13px;background:#f3ead8;font-size:21px;
+}
+.home-benefit h3 {margin:14px 0 8px;color:#10283b;font-size:16px;}
+.home-benefit p {margin:0;color:#75808a;font-size:13px;line-height:1.65;}
+.home-disclaimer {margin:20px 0 0;text-align:center;color:#8a8e91;font-size:11px;line-height:1.5;}
+@media(max-width:700px) {
+  .home-intro {margin:24px auto;padding:0 14px;}
+  .home-intro-inner {padding:25px 18px;}
+  .home-benefits {grid-template-columns:1fr;gap:11px;}
+  .home-benefit {padding:18px;}
+}
+
 </style>
 </head>
 <body>
@@ -579,6 +616,33 @@ onclick="showSport('f1')" data-i18n="f1Button">
 <button id="tennisButton" onclick="showSport('tennis')" data-i18n="tennisButton">🎾 Grand Chelem</button>
 <button id="motogpButton" onclick="showSport('motogp')" data-i18n="motogpButton">🏍️ MotoGP</button>
 </nav>
+<section id="home-intro" class="home-intro">
+  <div class="home-intro-inner">
+    <div class="home-intro-heading">
+      <span class="home-eyebrow" data-i18n="homeEyebrow">VOTRE PASSION, VOTRE DESTINATION</span>
+      <h2 data-i18n="homeTitle">Vivez le sport au cœur de l’action</h2>
+      <p data-i18n="homeDescription">TravelSport vous aide à trouver les grands événements sportifs et à imaginer le voyage qui va avec.</p>
+    </div>
+    <div class="home-benefits">
+      <article class="home-benefit">
+        <span class="home-benefit-icon">🏆</span>
+        <h3 data-i18n="homeBenefit1Title">Choisissez votre événement</h3>
+        <p data-i18n="homeBenefit1Text">Football, Formule 1, tennis et MotoGP : explorez les rendez-vous qui vous passionnent.</p>
+      </article>
+      <article class="home-benefit">
+        <span class="home-benefit-icon">✈️</span>
+        <h3 data-i18n="homeBenefit2Title">Imaginez votre déplacement</h3>
+        <p data-i18n="homeBenefit2Text">Repérez la destination et préparez vos recherches de transport et d’hébergement.</p>
+      </article>
+      <article class="home-benefit">
+        <span class="home-benefit-icon">✨</span>
+        <h3 data-i18n="homeBenefit3Title">Trouvez votre formule</h3>
+        <p data-i18n="homeBenefit3Text">Découvrez les options Économique, Confort et Premium pour préparer votre expérience.</p>
+      </article>
+    </div>
+    <p class="home-disclaimer" data-i18n="homeDisclaimer">TravelSport est en préparation : les tarifs affichés sont indicatifs et les réservations s’effectuent auprès des prestataires.</p>
+  </div>
+</section>
 <main>
 <!-- FOOTBALL -->
 <section id="football">
@@ -732,7 +796,8 @@ Le sport vous fait voyager. TravelSport vous accompagne.
 // =====================================
 const translations = {
 fr: {
-tagline: "Le sport, votre prochain voyage",
+homeEyebrow: "VOTRE PASSION, VOTRE DESTINATION", homeTitle: "Vivez le sport au cœur de l’action", homeDescription: "TravelSport vous aide à trouver les grands événements sportifs et à imaginer le voyage qui va avec.", homeBenefit1Title: "Choisissez votre événement", homeBenefit1Text: "Football, Formule 1, tennis et MotoGP : explorez les rendez-vous qui vous passionnent.", homeBenefit2Title: "Imaginez votre déplacement", homeBenefit2Text: "Repérez la destination et préparez vos recherches de transport et d’hébergement.", homeBenefit3Title: "Trouvez votre formule", homeBenefit3Text: "Découvrez les options Économique, Confort et Premium pour préparer votre expérience.", homeDisclaimer: "TravelSport est en préparation : les tarifs affichés sont indicatifs et les réservations s’effectuent auprès des prestataires.",
+      tagline: "Le sport, votre prochain voyage",
 heroFootball: "⚽ Explorer le football",
 heroF1: "🏎️ Découvrir la Formule 1",
 heroNote: "Les grands événements sportifs deviennent vos prochaines destinations.",
@@ -788,7 +853,8 @@ packageHeading: "Choisissez votre formule", packageIntro: "Trois packs préparé
 bookingOpen: "Organiser mon voyage"
 },
 en: {
-tagline: "Sport is your next journey",
+homeEyebrow: "YOUR PASSION, YOUR DESTINATION", homeTitle: "Experience sport at the heart of the action", homeDescription: "TravelSport helps you discover major sporting events and imagine the trip that goes with them.", homeBenefit1Title: "Choose your event", homeBenefit1Text: "Football, Formula 1, tennis and MotoGP: explore the events you love.", homeBenefit2Title: "Plan your journey", homeBenefit2Text: "Discover the destination and prepare your transport and accommodation searches.", homeBenefit3Title: "Find your package", homeBenefit3Text: "Explore Economy, Comfort and Premium options for your experience.", homeDisclaimer: "TravelSport is being developed: displayed prices are indicative and bookings are made with providers.",
+      tagline: "Sport is your next journey",
 heroFootball: "⚽ Explore football",
 heroF1: "🏎️ Discover Formula 1",
 heroNote: "Turn major sporting events into your next destinations.",
@@ -844,7 +910,8 @@ packageHeading: "Choose your package", packageIntro: "Three ready-made packages,
 bookingOpen: "Plan my trip"
 },
 es: {
-tagline: "El deporte, tu próximo viaje",
+homeEyebrow: "TU PASIÓN, TU DESTINO", homeTitle: "Vive el deporte en el corazón de la acción", homeDescription: "TravelSport te ayuda a descubrir grandes eventos deportivos e imaginar el viaje perfecto.", homeBenefit1Title: "Elige tu evento", homeBenefit1Text: "Fútbol, Fórmula 1, tenis y MotoGP: descubre las citas que te apasionan.", homeBenefit2Title: "Prepara tu viaje", homeBenefit2Text: "Descubre el destino y prepara tus búsquedas de transporte y alojamiento.", homeBenefit3Title: "Encuentra tu paquete", homeBenefit3Text: "Descubre las opciones Económica, Confort y Premium para tu experiencia.", homeDisclaimer: "TravelSport está en desarrollo: los precios son orientativos y las reservas se realizan con los proveedores.",
+      tagline: "El deporte, tu próximo viaje",
 heroFootball: "⚽ Explorar el fútbol",
 heroF1: "🏎️ Descubrir la Fórmula 1",
 heroNote: "Convierte los grandes eventos deportivos en tus próximos destinos.",
@@ -900,7 +967,8 @@ packageHeading: "Elige tu paquete", packageIntro: "Tres paquetes preparados, con
 bookingOpen: "Organizar mi viaje"
 },
 it: {
-tagline: "Lo sport, il tuo prossimo viaggio",
+homeEyebrow: "LA TUA PASSIONE, LA TUA DESTINAZIONE", homeTitle: "Vivi lo sport nel cuore dell’azione", homeDescription: "TravelSport ti aiuta a scoprire i grandi eventi sportivi e a immaginare il viaggio perfetto.", homeBenefit1Title: "Scegli il tuo evento", homeBenefit1Text: "Calcio, Formula 1, tennis e MotoGP: scopri gli appuntamenti che ami.", homeBenefit2Title: "Organizza il viaggio", homeBenefit2Text: "Scopri la destinazione e prepara le ricerche di trasporti e alloggi.", homeBenefit3Title: "Trova il tuo pacchetto", homeBenefit3Text: "Scopri le opzioni Economy, Comfort e Premium per la tua esperienza.", homeDisclaimer: "TravelSport è in fase di sviluppo: i prezzi sono indicativi e le prenotazioni vengono effettuate presso i fornitori.",
+      tagline: "Lo sport, il tuo prossimo viaggio",
 heroFootball: "⚽ Esplora il calcio",
 heroF1: "🏎️ Scopri la Formula 1",
 heroNote: "Trasforma i grandi eventi sportivi nelle tue prossime destinazioni.",

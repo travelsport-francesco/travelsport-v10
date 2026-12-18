@@ -1297,9 +1297,9 @@ if(!venue)return;
 const isCircuit=kind==="circuit";
 const subject=isCircuit?"race circuit motorsport":"sports stadium tennis arena";
 const searches=[
-[venue,city,country].filter(Boolean).join(" "),
-[venue,city,isCircuit?"race track":"sports stadium"].filter(Boolean).join(" "),
-[venue,subject].filter(Boolean).join(" ")
+'"'+venue+'" '+[city,country].filter(Boolean).join(" "),
+[venue,city,country,isCircuit?"race circuit":"stadium"].filter(Boolean).join(" "),
+'"'+venue+'" '+(isCircuit?"motorsport circuit":"sports stadium tennis arena")
 ];
 const clean=value=>(value||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const venueWords=clean(venue).split(/[^a-z0-9]+/).filter(w=>w.length>3);
@@ -1323,9 +1323,13 @@ if(!info||!info.thumburl||!/^image\/(jpeg|png|webp)/i.test(info.mime||""))return
 const title=(page.title||"").replace(/^File:/i,"");
 const lower=clean(title);
 let score=0;
-venueWords.forEach(word=>{if(lower.includes(word))score+=5;});
-cityWords.forEach(word=>{if(lower.includes(word))score+=3;});
-if(country&&lower.includes(clean(country)))score+=2;
+let venueMatches=0;
+venueWords.forEach(word=>{if(lower.includes(word)){score+=8;venueMatches++;}});
+cityWords.forEach(word=>{if(lower.includes(word))score+=2;});
+if(country&&lower.includes(clean(country)))score+=1;
+// Une photo doit correspondre au nom du lieu, pas seulement à sa ville.
+const venueCoverage=venueWords.length?venueMatches/venueWords.length:0;
+if(venueCoverage<0.5 || venueMatches===0) return null;
 if(isCircuit&&/circuit|race track|racetrack|grand prix|motogp|formula|paddock/i.test(lower))score+=4;
 if(!isCircuit&&/stadium|stadion|arena|tennis|court|roland garros|wimbledon|open/i.test(lower))score+=4;
 if(/logo|map|flag|poster|ticket|diagram|plan|badge|inside view|model/i.test(lower))score-=10;

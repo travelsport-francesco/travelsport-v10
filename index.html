@@ -1295,13 +1295,13 @@ card.prepend(fallback);
 if(!venue)return;
 
 const isCircuit=kind==="circuit";
-const subject=isCircuit?"race circuit motorsport":"tennis stadium arena";
+const subject=isCircuit?"race circuit motorsport":"sports stadium tennis arena";
 const searches=[
 [venue,city,country].filter(Boolean).join(" "),
 [venue,city,isCircuit?"race track":"sports stadium"].filter(Boolean).join(" "),
 [venue,subject].filter(Boolean).join(" ")
 ];
-const clean=value=>(value||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");
+const clean=value=>(value||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const venueWords=clean(venue).split(/[^a-z0-9]+/).filter(w=>w.length>3);
 const cityWords=clean(city).split(/[^a-z0-9]+/).filter(w=>w.length>3);
 
@@ -1319,7 +1319,7 @@ const data=await response.json();
 const pages=data&&data.query&&data.query.pages?Object.values(data.query.pages):[];
 const ranked=pages.map(page=>{
 const info=page.imageinfo&&page.imageinfo[0];
-if(!info||!info.thumburl||!/^image\\/(jpeg|png|webp)/i.test(info.mime||""))return null;
+if(!info||!info.thumburl||!/^image\/(jpeg|png|webp)/i.test(info.mime||""))return null;
 const title=(page.title||"").replace(/^File:/i,"");
 const lower=clean(title);
 let score=0;
@@ -1340,16 +1340,18 @@ image.className="event-photo";
 image.alt="Photo de "+venue+(city?", "+city:"");
 image.loading="eager";
 image.decoding="async";
-image.src=chosen.info.thumburl;
+image.style.display="none";
 const loaded=await new Promise(resolve=>{
 let settled=false;
 const finish=value=>{if(settled)return;settled=true;resolve(value);};
 image.onload=()=>finish(true);
 image.onerror=()=>finish(false);
-setTimeout(()=>finish(false),9000);
+card.insertBefore(image,fallback);
+image.src=chosen.info.thumburl;
+setTimeout(()=>finish(false),12000);
 });
-if(!loaded)continue;
-if(!fallback.isConnected)return;
+if(!loaded){image.remove();continue;}
+if(!fallback.isConnected){image.remove();return;}
 const meta=chosen.info.extmetadata||{};
 const artist=meta.Artist&&meta.Artist.value?meta.Artist.value.replace(/<[^>]*>/g,"").trim():"";
 const license=meta.LicenseShortName&&meta.LicenseShortName.value?meta.LicenseShortName.value.trim():"";
@@ -1360,7 +1362,8 @@ credit.target="_blank";
 credit.rel="noopener noreferrer";
 credit.textContent=[artist,license,"Wikimedia Commons"].filter(Boolean).join(" · ");
 credit.addEventListener("click",event=>event.stopPropagation());
-fallback.replaceWith(image);
+image.style.display="";
+fallback.replaceWith(credit);
 image.after(credit);
 return;
 }

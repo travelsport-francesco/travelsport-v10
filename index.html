@@ -54,9 +54,9 @@ cursor: pointer;
 .language-select option {
 color: #071b35;
 }
-.logo-home{display:inline-flex;align-items:center;justify-content:center;gap:18px;margin:26px auto 12px;color:#fffdf8;text-decoration:none}
-.logo-home svg{width:clamp(92px,13vw,150px);height:auto;flex:0 0 auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.3))}
-.logo-home .logo{margin:0}
+.logo-home{display:inline-flex;align-items:center;justify-content:center;margin:20px auto 12px;color:#fffdf8;text-decoration:none;max-width:100%}.logo-home img{max-width:82vw}
+.logo-home img{width:clamp(220px,32vw,390px);height:auto;display:block;filter:drop-shadow(0 8px 18px rgba(0,0,0,.3))}
+
 .home-nav{border:1px solid rgba(255,253,248,.42);border-radius:999px;padding:10px 17px;background:rgba(8,21,34,.45);color:#fffdf8;font-weight:700}
 .home-nav:hover{background:#c7a66a;color:#101d28}
 .logo {
@@ -627,22 +627,7 @@ aria-label="Choisir la langue">
 <option value="it">🇮🇹 Italiano</option>
 </select>
 </div>
-<a class="logo-home" href="#home-intro" onclick="openHome();return false;" aria-label="TravelSport — Accueil"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-<title id="title">TravelSport — planète et sports</title><desc id="desc">La Terre entourée d'une voiture de Formule 1, d'une moto et d'un joueur de football.</desc>
-<defs><radialGradient id="earth" cx="34%" cy="28%"><stop stop-color="#55c8ef"/><stop offset=".58" stop-color="#1476b8"/><stop offset="1" stop-color="#082c59"/></radialGradient><linearGradient id="gold"><stop stop-color="#f6dfaa"/><stop offset="1" stop-color="#bd914b"/></linearGradient></defs>
-<circle cx="256" cy="256" r="176" fill="none" stroke="url(#gold)" stroke-width="8" opacity=".9" transform="rotate(-24 256 256)"/>
-<circle cx="256" cy="256" r="145" fill="url(#earth)" stroke="#d7b777" stroke-width="5"/>
-<path d="M170 158l32-18 25 8 9 23-19 18-4 26-28 11-21-19-20-4-7-25zm102-5 34 8 20 24-12 22-25 3-10 27-25-10-10-30 14-22zm-47 117 26-18 32 12 12 29-20 27-3 35-27 12-17-25-23-8-7-34zm93 16 31-6 21 22-9 30-28 8-20-21z" fill="#6bb77c" opacity=".9"/>
-<path d="M87 201C40 95 183 34 315 67s207 126 116 260-256 163-342 60" fill="none" stroke="#f1c778" stroke-width="7" stroke-linecap="round" opacity=".9"/>
-<!-- Formula car -->
-<g transform="translate(22 83) rotate(-12 105 48)" fill="#e84b43" stroke="#fff0d0" stroke-width="4" stroke-linejoin="round"><path d="M18 48h36l24-23h63l23 20 27 5 13 13H7z"/><path d="M80 25l12-17h39l12 17z" fill="#18324d"/><path d="M0 64h210M28 45h-18v-9h35M170 44h28v-9h-23" fill="none"/><circle cx="48" cy="66" r="15" fill="#111c2a"/><circle cx="159" cy="66" r="15" fill="#111c2a"/></g>
-<!-- Motorcycle -->
-<g transform="translate(339 73) rotate(23 65 54)" stroke="#f4d18e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="27" cy="83" r="24"/><circle cx="126" cy="83" r="24"/><path d="M27 83l36-43 30 43H27l24-26 48-5 24 31M67 40l-9-18 25-8 19 14-8 13" stroke="#e65a45" stroke-width="11"/><path d="M69 34l-4-21 25-9 19 16" stroke="#dce8f0" stroke-width="9"/></g>
-<!-- Footballer silhouette -->
-<g transform="translate(116 331) rotate(-15 72 65)" fill="#f3d9aa" stroke="#0b2947" stroke-width="5" stroke-linejoin="round"><circle cx="78" cy="14" r="17"/><path d="M63 34l-25 34 27 24 30-24-9-32z"/><path d="M48 66L9 89l-8 36 17 4 15-27 37-19M91 67l35 18 20 34-15 9-27-25-35-12" /><path d="M66 89l-9 49-33 25 12 13 48-22 13-46M95 90l25 38 39 13-5 17-49-7-39-39"/></g>
-<circle cx="410" cy="410" r="25" fill="#fff" stroke="#d5b16c" stroke-width="5"/><path d="M410 394l11 8-4 13h-14l-4-13zm-22 15 11-7m22 0 11 7m-28 6-7 12m14-12 7 12" fill="none" stroke="#16395b" stroke-width="4"/>
-<path d="M256 64v-18m0 420v-18M64 256H46m420 0h-18" stroke="#f3d9aa" stroke-width="7" stroke-linecap="round"/>
-</svg><span class="logo">TRAVELSPORT</span></a>
+<a class="logo-home" href="#home-intro" onclick="openHome();return false;" aria-label="TravelSport — Accueil"><img src="assets/travelsport-logo.jpg" alt="Logo TravelSport avec la Terre, une Formule 1, une moto et un joueur de football"></a>
 <p data-i18n="tagline">Le sport, votre prochain voyage</p>
 <div class="header-badge" data-i18n="badge">
 VOYAGE • SPORT • ÉMOTION

@@ -1372,12 +1372,10 @@ const destinationParts = route.destination.split(",").map(part => part.trim()).f
 const arrivalCity = destinationParts.length >= 2
 ? destinationParts.slice(-2).join(", ")
 : route.destination;
-const query = "Flights from " + (route.departure || "your location")
-+ " to " + arrivalCity
+const query = "Flights to " + arrivalCity + " from " + (route.departure || "your location")
 + (route.date ? " on " + route.date : "")
-+ (route.returnDate ? " returning " + route.returnDate : "")
-+ (destinationParts.length > 2 ? " nearest airport to " + destinationParts[0] : "");
-return "https://www.google.com/travel/flights?q=" + encodeURIComponent(query);
++ (route.returnDate ? " through " + route.returnDate : "");
+return "https://www.google.com/travel/flights?q=" + encodeURIComponent(query) + "&hl=fr&gl=FR&curr=EUR";
 };
 const buildCarUrl = () => {
 const route = routeDetails();

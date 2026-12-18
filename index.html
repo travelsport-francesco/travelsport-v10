@@ -54,6 +54,11 @@ cursor: pointer;
 .language-select option {
 color: #071b35;
 }
+.logo-home{display:inline-flex;align-items:center;justify-content:center;gap:18px;margin:26px auto 12px;color:#fffdf8;text-decoration:none}
+.logo-home img{width:clamp(92px,13vw,150px);height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.3))}
+.logo-home .logo{margin:0}
+.home-nav{border:1px solid rgba(255,253,248,.42);border-radius:999px;padding:10px 17px;background:rgba(8,21,34,.45);color:#fffdf8;font-weight:700}
+.home-nav:hover{background:#c7a66a;color:#101d28}
 .logo {
 font-size: clamp(30px, 5vw, 48px);
 font-weight: 900;
@@ -613,6 +618,7 @@ footer strong { color:#e4c995;letter-spacing:2px; }
 <body>
 <header>
 <div class="header-top">
+<button class="home-nav" type="button" onclick="openHome()">⌂ Accueil</button>
 <select id="language" class="language-select"
 aria-label="Choisir la langue">
 <option value="fr">🇫🇷 Français</option>
@@ -621,7 +627,7 @@ aria-label="Choisir la langue">
 <option value="it">🇮🇹 Italiano</option>
 </select>
 </div>
-<div class="logo">🌍 TRAVELSPORT</div>
+<a class="logo-home" href="#home-intro" onclick="openHome();return false;" aria-label="TravelSport — Accueil"><img src="assets/travelsport-logo.svg" alt="Logo TravelSport : Terre, Formule 1, moto et football"><span class="logo">TRAVELSPORT</span></a>
 <p data-i18n="tagline">Le sport, votre prochain voyage</p>
 <div class="header-badge" data-i18n="badge">
 VOYAGE • SPORT • ÉMOTION
@@ -1120,6 +1126,17 @@ changeLanguage(event.target.value);
 // =====================================
 // NAVIGATION
 // =====================================
+function openHome() {
+["football","f1","tennis","motogp"].forEach(name => {
+const section=document.getElementById(name);
+if(section) section.classList.add("hidden");
+const button=document.getElementById(name+"Button");
+if(button) button.classList.remove("active");
+});
+const home=document.getElementById("home-intro");
+if(home) home.scrollIntoView({behavior:"smooth",block:"start"});
+else window.scrollTo({top:0,behavior:"smooth"});
+}
 function openSport(sport) {
 showSport(sport);
 const target = document.getElementById(sport);

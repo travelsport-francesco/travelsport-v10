@@ -1435,7 +1435,8 @@ createCard(
 container,
 (match.home || "Équipe") + " - " + (match.away || "Équipe"),
 (leagueNames[match.competition] || match.competition || "")
-+	" . " + formatDate(match.utcDate),
++ " • " + (match.venue ? "🏟️ " + match.venue + " • " : "")
++ formatDate(match.utcDate),
 "https://www.google.com/search?q=" +
 encodeURIComponent(
 "billetterie officielle " +
@@ -1444,12 +1445,12 @@ match.home + " " + match.away
 t("tickets")
 );
 const card = container.lastElementChild;
-card.dataset.destination = [match.venue || match.stadium, match.city, match.country].filter((value, index, list) => value && list.indexOf(value) === index).join(", ") || match.home || "";
+card.dataset.destination = [match.venue || match.stadium, match.city, match.country].filter((value, index, list) => value && list.indexOf(value) === index).join(", ") || "";
 card.dataset.date = match.utcDate || "";
 card.dataset.ticketQuery = "billetterie officielle " + (match.home || "") + " " + (match.away || "");
 addVenuePhoto(
 card,
-match.venue || match.stadium || ((match.home || "") + " stadium"),
+match.venue || match.stadium || "",
 "⚽",
 match.city || "",
 match.country || "",
@@ -1507,8 +1508,8 @@ races.forEach(race => {
 createCard(
 container,
 race.name || "Grand Prix",
-(race.circuit || "") + " • " +
-(race.country || "") + " • " +
+(race.circuit ? "🏁 " + race.circuit + " • " : "") +
+(race.country || "") + " • "+
 formatDate(race.utcDate),
 "https://www.formula1.com/en/racing",
 t("f1Tickets")
@@ -1575,12 +1576,12 @@ const tennis=document.getElementById("tennisEvents"),moto=document.getElementByI
 if(!tennis||!moto)return;
 tennis.replaceChildren();moto.replaceChildren();
 grandSlamEvents.filter(e=>new Date(e.end+"T23:59:59Z")>=new Date()).forEach(e=>{
-createCard(tennis,e.name,formatEventRange(e.start,e.end)+" • "+e.venue+" • "+e.city+", "+e.country,"https://www.atptour.com/en/tournaments",t("eventPlanTrip"));
+createCard(tennis,e.name,formatEventRange(e.start,e.end)+" • 🏟️ "+e.venue+" • "+e.city+", "+e.country,"https://www.atptour.com/en/tournaments",t("eventPlanTrip"));
 const c=tennis.lastElementChild;c.dataset.destination=[e.venue,e.city,e.country].join(", ");c.dataset.date=e.start;c.dataset.ticketQuery=e.query;addVenuePhoto(c,e.venue,"🎾",e.city,e.country,"stadium");
 });
 const upcoming=motoGpEvents.filter(e=>new Date(e.start+"T23:59:59Z")>=new Date());
 upcoming.forEach(e=>{
-createCard(moto,e.name,formatEventRange(e.start,e.start)+" • "+e.venue+" • "+e.city+", "+e.country,"https://www.motogp.com/en/calendar",t("eventPlanTrip"));
+createCard(moto,e.name,formatEventRange(e.start,e.start)+" • 🏁 "+e.venue+" • "+e.city+", "+e.country,"https://www.motogp.com/en/calendar",t("eventPlanTrip"));
 const c=moto.lastElementChild;c.dataset.destination=[e.venue,e.city,e.country].join(", ");c.dataset.date=e.start;c.dataset.ticketQuery="MotoGP official tickets "+e.name+" 2027";addVenuePhoto(c,e.venue,"🏍️",e.city,e.country,"circuit");
 });
 document.getElementById("tennisStatus").textContent=tennis.children.length+" "+(currentLanguage==="fr"?"tournois à venir":currentLanguage==="es"?"torneos próximos":currentLanguage==="it"?"tornei in programma":"upcoming tournaments");

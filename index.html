@@ -1423,8 +1423,8 @@ createCard(
 container,
 (match.home || "Équipe") + " - " + (match.away || "Équipe"),
 (leagueNames[match.competition] || match.competition || "")
-+ " • " + (match.venue ? "🏟️ " + match.venue + " • " : "")
-+ formatDate(match.utcDate),
++ " • " + formatDate(match.utcDate)
++ (match.venue ? " • 🏟️ " + match.venue : ""),
 "https://www.google.com/search?q=" +
 encodeURIComponent(
 "billetterie officielle " +

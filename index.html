@@ -576,6 +576,21 @@ footer strong { color:#e4c995;letter-spacing:2px; }
   .home-benefit {padding:18px;}
 }
 
+
+/* TRAVELSPORT — cartes événements modernisées */
+.grid { gap: 22px; }
+.card { position:relative; overflow:hidden; min-height:285px; border:1px solid #dce3e9; border-radius:20px; padding:20px; background:linear-gradient(155deg,#fff 0%,#f7f8fa 100%); box-shadow:0 7px 22px rgba(8,21,34,.08); transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease; }
+.card:hover,.card:focus-visible { transform:translateY(-5px); border-color:#c7a66a; box-shadow:0 16px 34px rgba(8,21,34,.15); outline:none; }
+.card:focus-visible { outline:3px solid rgba(199,166,106,.35); outline-offset:3px; }
+.card h3 { color:#10283e; font-size:19px; font-weight:800; line-height:1.32; margin:0 0 10px; }
+.card p { color:#63717d; font-size:13px; line-height:1.6; margin:0 0 17px; flex:1; }
+.card .card-action { display:inline-flex; align-items:center; align-self:flex-start; justify-content:center; gap:9px; margin-top:auto; padding:11px 16px; border-radius:999px; background:#10283e; color:#fff; font-size:13px; font-weight:750; transition:background .2s ease,transform .2s ease; }
+.card .card-action::after { content:"→"; color:#e6c17e; font-size:17px; }
+.card:hover .card-action { background:#294b68; transform:translateX(2px); }
+.card .event-photo,.card .event-photo-fallback { display:block; width:calc(100% + 40px); height:180px; object-fit:cover; margin:-20px -20px 16px; border-radius:19px 19px 0 0; }
+.card .event-photo-credit { display:block; margin:-7px 0 12px; color:#92713a; font-size:11px; font-weight:700; }
+@media (max-width:600px) { .grid { gap:16px; } .card { min-height:260px; padding:17px; } .card .event-photo,.card .event-photo-fallback { width:calc(100% + 34px); height:158px; margin:-17px -17px 14px; } .card h3 { font-size:18px; } }
+
 </style>
 </head>
 <body>

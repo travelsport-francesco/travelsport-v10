@@ -487,6 +487,13 @@ box-shadow:0 24px 80px rgba(0,0,0,.35);
 position:absolute;right:18px;top:16px;border:0;border-radius:50%;
 width:38px;height:38px;background:#f0ece3;color:#142536;font-size:23px;
 }
+.booking-home {
+display:inline-flex;align-items:center;justify-content:center;min-height:40px;
+margin:0 0 16px;padding:9px 16px;border:1px solid #c7a66a;border-radius:999px;
+background:#10283d;color:#fffdf8;font-size:13px;font-weight:800;cursor:pointer;
+}
+.booking-home:hover { background:#c7a66a;color:#101d28; }
+@media(max-width:600px){.booking-home{min-height:44px;padding:10px 17px;font-size:14px;}}
 .booking-links { display:grid;gap:12px; }
 .booking-link {
 display:flex;align-items:center;gap:14px;padding:16px;border-radius:14px;
@@ -897,6 +904,7 @@ Le sport vous fait voyager. TravelSport vous accompagne.
 <div id="bookingOverlay" class="booking-overlay" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
 <div class="booking-panel">
 <button class="booking-close" type="button" aria-label="Fermer" onclick="closeBookingPanel()">×</button>
+<button class="booking-home" type="button" onclick="closeBookingPanel(); openHome();">⌂ Accueil</button>
 <h2 id="bookingTitle"></h2>
 <p id="bookingSubtitle"></p>
 <label for="bookingDeparture" id="bookingDepartureLabel" style="display:block;margin:0 0 7px;font-size:13px;font-weight:700;color:#152a3b"></label>

@@ -1185,7 +1185,7 @@ match.home + " " + match.away
 t("tickets")
 );
 const card = container.lastElementChild;
-card.dataset.destination = match.city || match.venue || match.stadium || match.home || "";
+card.dataset.destination = [match.venue || match.stadium, match.city, match.country].filter((value, index, list) => value && list.indexOf(value) === index).join(", ") || match.home || "";
 card.dataset.date = match.utcDate || "";
 card.dataset.ticketQuery = "billetterie officielle " + (match.home || "") + " " + (match.away || "");
 addVenuePhoto(
@@ -1252,7 +1252,7 @@ formatDate(race.utcDate),
 t("f1Tickets")
 );
 const card = container.lastElementChild;
-card.dataset.destination = race.city || race.country || race.circuit || "";
+card.dataset.destination = [race.circuit, race.city, race.country].filter((value, index, list) => value && list.indexOf(value) === index).join(", ") || race.name || "";
 card.dataset.date = race.utcDate || "";
 card.dataset.ticketQuery = "official tickets " + (race.name || "") + " " + (race.country || "");
 addVenuePhoto(

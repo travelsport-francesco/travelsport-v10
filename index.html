@@ -1016,12 +1016,12 @@ departureLabel.textContent = t("bookingDepartureLabel");
 departureInput.placeholder = t("bookingDeparturePlaceholder");
 outboundDateLabel.textContent = t("bookingOutboundLabel");
 returnDateLabel.textContent = t("bookingReturnLabel");
-outboundDateInput.value = dateText;
 returnDateInput.value = "";
 try { departureInput.value = localStorage.getItem("travelsportDepartureCity") || ""; } catch (error) { departureInput.value = ""; }
 const date = eventDate ? new Date(eventDate) : null;
 const dateText = date && !Number.isNaN(date.getTime())
 ? date.toISOString().slice(0,10) : "";
+outboundDateInput.value = dateText;
 const makeLink = (icon, label, hint, url) => {
 const a = document.createElement("a");
 a.className = "booking-link";

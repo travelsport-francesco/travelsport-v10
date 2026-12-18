@@ -1392,7 +1392,7 @@ else if (/lyon/i.test(route.departure)) originCode = "LYS";
 else if (/nice/i.test(route.departure)) originCode = "NCE";
 else if (/bordeaux/i.test(route.departure)) originCode = "BOD";
 else if (/toulouse/i.test(route.departure)) originCode = "TLS";
-const destinationCode = /bahra[iï]n|sakhir/i.test(destinationText) ? "BAH" : "";
+const destinationCode = (/bahra[iï]n|sakhir/i.test(destinationText) || /bahra[iï]n/i.test(eventTitle)) ? "BAH" : "";
 if (originCode && destinationCode && route.date) {
 const returnPart = route.returnDate ? "*"+destinationCode+"."+originCode+"."+route.returnDate : "";
 return "https://www.google.com/travel/flights?hl=fr&gl=FR&curr=EUR#flt=" + originCode + "." + destinationCode + "." + route.date + returnPart;

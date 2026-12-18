@@ -678,6 +678,10 @@ Le sport vous fait voyager. TravelSport vous accompagne.
 <p id="bookingSubtitle"></p>
 <label for="bookingDeparture" id="bookingDepartureLabel" style="display:block;margin:0 0 7px;font-size:13px;font-weight:700;color:#152a3b"></label>
 <input id="bookingDeparture" type="text" autocomplete="address-level2" style="width:100%;margin:0 0 16px" />
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 16px">
+<label for="bookingOutboundDate" style="font-size:13px;font-weight:700;color:#152a3b"><span id="bookingOutboundLabel"></span><input id="bookingOutboundDate" type="date" style="display:block;width:100%;margin-top:7px" /></label>
+<label for="bookingReturnDate" style="font-size:13px;font-weight:700;color:#152a3b"><span id="bookingReturnLabel"></span><input id="bookingReturnDate" type="date" style="display:block;width:100%;margin-top:7px" /></label>
+</div>
 <section id="packageBuilder" class="package-builder" aria-label="Formules de voyage">
 <h3 id="packageHeading"></h3>
 <p id="packageIntro" class="package-intro"></p>
@@ -734,6 +738,7 @@ f1Tickets: "🎟️ Calendrier et billetterie F1",
 bookingTitle: "Organisez votre déplacement",
 bookingDepartureLabel: "Votre ville de départ",
 bookingDeparturePlaceholder: "Ex. : Lyon, Paris, Marseille",
+bookingOutboundLabel: "Date de départ", bookingReturnLabel: "Date de retour",
 bookingTickets: "Billets",
 bookingTransport: "Transport",
 bookingTrain: "Train",
@@ -789,6 +794,7 @@ f1Tickets: "🎟️ F1 calendar and tickets",
 bookingTitle: "Plan your trip",
 bookingDepartureLabel: "Your departure city",
 bookingDeparturePlaceholder: "E.g. London, Paris, Lyon",
+bookingOutboundLabel: "Departure date", bookingReturnLabel: "Return date",
 bookingTickets: "Tickets",
 bookingTransport: "Transport",
 bookingTrain: "Train",
@@ -844,6 +850,7 @@ f1Tickets: "🎟️ Calendario y entradas F1",
 bookingTitle: "Organiza tu viaje",
 bookingDepartureLabel: "Tu ciudad de salida",
 bookingDeparturePlaceholder: "Ej.: Madrid, París, Lyon",
+bookingOutboundLabel: "Fecha de salida", bookingReturnLabel: "Fecha de regreso",
 bookingTickets: "Entradas",
 bookingTransport: "Transporte",
 bookingTrain: "Tren",
@@ -899,6 +906,7 @@ f1Tickets: "🎟️ Calendario e biglietti F1",
 bookingTitle: "Organizza il tuo viaggio",
 bookingDepartureLabel: "La tua città di partenza",
 bookingDeparturePlaceholder: "Es.: Roma, Milano, Parigi",
+bookingOutboundLabel: "Data di partenza", bookingReturnLabel: "Data di ritorno",
 bookingTickets: "Biglietti",
 bookingTransport: "Trasporto",
 bookingTrain: "Treno",
@@ -1000,8 +1008,16 @@ const disclaimer = document.getElementById("bookingDisclaimer");
 const place = destination || "";
 const departureInput = document.getElementById("bookingDeparture");
 const departureLabel = document.getElementById("bookingDepartureLabel");
+const outboundDateInput = document.getElementById("bookingOutboundDate");
+const returnDateInput = document.getElementById("bookingReturnDate");
+const outboundDateLabel = document.getElementById("bookingOutboundLabel");
+const returnDateLabel = document.getElementById("bookingReturnLabel");
 departureLabel.textContent = t("bookingDepartureLabel");
 departureInput.placeholder = t("bookingDeparturePlaceholder");
+outboundDateLabel.textContent = t("bookingOutboundLabel");
+returnDateLabel.textContent = t("bookingReturnLabel");
+outboundDateInput.value = dateText;
+returnDateInput.value = "";
 try { departureInput.value = localStorage.getItem("travelsportDepartureCity") || ""; } catch (error) { departureInput.value = ""; }
 const date = eventDate ? new Date(eventDate) : null;
 const dateText = date && !Number.isNaN(date.getTime())
@@ -1080,16 +1096,16 @@ renderPackages();
 subtitle.textContent = eventTitle + (place ? " • " + place : "") + (dateText ? " • " + dateText : "");
 links.replaceChildren();
 const ticketUrl = "https://www.google.com/search?q=" + encodeURIComponent(ticketQuery || ("billetterie officielle " + eventTitle));
-const routeDetails = () => ({ departure: departureInput.value.trim(), destination: place, date: dateText });
+const routeDetails = () => ({ departure: departureInput.value.trim(), destination: place, date: outboundDateInput.value || dateText, returnDate: returnDateInput.value });
 const buildTrainUrl = () => {
 const route = routeDetails();
 const query = "train de " + (route.departure ? route.departure + " " : "") + "vers " + route.destination + (route.date ? " le " + route.date : "");
-return "https://www.google.com/search?q=" + encodeURIComponent(query + " horaires billets");
+return "https://www.google.com/search?q=" + encodeURIComponent(query + (route.returnDate ? " retour le " + route.returnDate : "") + " horaires billets");
 };
 const buildFlightUrl = () => {
 const route = routeDetails();
 const query = "vols de " + (route.departure ? route.departure + " " : "") + "vers " + route.destination + (route.date ? " le " + route.date : "");
-return "https://www.google.com/travel/flights?q=" + encodeURIComponent(query);
+return "https://www.google.com/travel/flights?q=" + encodeURIComponent(query + (route.returnDate ? " retour " + route.returnDate : ""));
 };
 const buildCarUrl = () => {
 const route = routeDetails();
@@ -1097,21 +1113,27 @@ const params = new URLSearchParams({ api: "1", destination: route.destination, t
 if (route.departure) params.set("origin", route.departure);
 return "https://www.google.com/maps/dir/?" + params.toString();
 };
-const hotelUrl = "https://www.booking.com/searchresults.html?ss=" + encodeURIComponent(place || eventTitle) + (dateText ? "&checkin=" + dateText : "");
+const buildHotelUrl = () => { const route = routeDetails(); let url = "https://www.booking.com/searchresults.html?ss=" + encodeURIComponent(place || eventTitle); if (route.date) url += "&checkin=" + route.date; if (route.returnDate) url += "&checkout=" + route.returnDate; return url; };
 links.append(
 makeLink("🎟️", t("bookingTickets"), t("bookingTicketsHint"), ticketUrl),
 makeLink("🚆", t("bookingTrain"), t("bookingTrainHint"), buildTrainUrl()),
 makeLink("✈️", t("bookingFlight"), t("bookingFlightHint"), buildFlightUrl()),
 makeLink("🚗", t("bookingCar"), t("bookingCarHint"), buildCarUrl()),
-makeLink("🏨", t("bookingStay"), t("bookingStayHint"), hotelUrl)
+makeLink("🏨", t("bookingStay"), t("bookingStayHint"), buildHotelUrl())
 );
 const transportLinks = [links.children[1], links.children[2], links.children[3]];
-departureInput.oninput = () => {
-try { localStorage.setItem("travelsportDepartureCity", departureInput.value.trim()); } catch (error) {}
+const refreshTravelLinks = () => {
 transportLinks[0].href = buildTrainUrl();
 transportLinks[1].href = buildFlightUrl();
 transportLinks[2].href = buildCarUrl();
+links.children[4].href = buildHotelUrl();
 };
+departureInput.oninput = () => {
+try { localStorage.setItem("travelsportDepartureCity", departureInput.value.trim()); } catch (error) {}
+refreshTravelLinks();
+};
+outboundDateInput.onchange = refreshTravelLinks;
+returnDateInput.onchange = refreshTravelLinks;
 disclaimer.textContent = t("bookingDisclaimer");
 overlay.classList.add("is-open");
 document.body.style.overflow = "hidden";

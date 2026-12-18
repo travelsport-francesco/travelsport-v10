@@ -3,6 +3,21 @@
 const competitions = ["2015", "2021", "2014", "2019", "2002", "2001"];
 const codesById = { "2015": "FL1", "2021": "PL", "2014": "PD", "2019": "SA", "2002": "BL1", "2001": "CL" };
 
+function normalizeMatch(match) {
+  const competition = match.competition?.code || match.competition || codesById[String(match.competition?.id)] || "";
+  const home = match.home || match.homeTeam?.name || "Équipe à confirmer";
+  const away = match.away || match.awayTeam?.name || "Équipe à confirmer";
+  return {
+    competition,
+    home,
+    away,
+    utcDate: match.utcDate || "",
+    venue: match.venue || match.stadium || "",
+    city: match.city || "",
+    country: match.country || match.area?.name || ""
+  };
+}
+
 export async function onRequest(context) {
   const kv = context.env.F1_CACHE;
   if (!kv) return Response.json({ error: "Stockage des calendriers non configuré." }, { status: 503 });
@@ -43,7 +58,7 @@ export async function onRequest(context) {
     for (const chunk of chunks) {
       const part = await kv.get(chunk.key, "json");
       if (part && Array.isArray(part.matches) && now - part.updatedAt < 10 * 24 * 60 * 60 * 1000) {
-        for (const match of part.matches) matchesById.set(String(match.id || [match.utcDate, match.home, match.away].join("|")), match);
+        for (const match of part.matches) { const item = normalizeMatch(match); if (item.utcDate) matchesById.set(String(match.id || [item.utcDate, item.home, item.away].join("|")), item); }
       } else if (!missingChunk) {
         missingChunk = chunk;
       }
@@ -82,15 +97,7 @@ export async function onRequest(context) {
         const rawMatches = data.matches || [];
         await kv.put(missingChunk.key, JSON.stringify({ updatedAt: now, matches: rawMatches }), { expirationTtl: 12 * 24 * 60 * 60 });
         for (const match of rawMatches) {
-          const item = {
-            competition: match.competition?.code || codesById[String(match.competition?.id)] || "",
-            home: match.homeTeam?.name || "Équipe à confirmer",
-            away: match.awayTeam?.name || "Équipe à confirmer",
-            utcDate: match.utcDate,
-            venue: match.venue || "",
-            city: "",
-            country: match.area?.name || ""
-          };
+          const item = normalizeMatch(match);
           if (item.utcDate) matchesById.set(String(match.id || [item.utcDate, item.home, item.away].join("|")), item);
         }
       }

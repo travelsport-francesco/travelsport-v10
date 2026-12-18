@@ -31,9 +31,10 @@ export async function onRequest(context) {
 
     if (!response.ok) {
       const retryAfter = response.headers.get("Retry-After");
+      const providerDetails = (await response.text()).slice(0, 500);
       const message = response.status === 429
         ? "La limite de requêtes de l'API football est temporairement atteinte. Réessaie dans quelques minutes."
-        : "Le fournisseur de données football a répondu HTTP " + response.status + ".";
+        : "Le fournisseur de données football a répondu HTTP " + response.status + ". Détail : " + providerDetails;
       return Response.json({ error: message, retryAfter }, {
         status: response.status === 429 ? 503 : response.status
       });

@@ -1133,9 +1133,7 @@ if(section) section.classList.add("hidden");
 const button=document.getElementById(name+"Button");
 if(button) button.classList.remove("active");
 });
-const home=document.getElementById("home-intro");
-if(home) home.scrollIntoView({behavior:"smooth",block:"start"});
-else window.scrollTo({top:0,behavior:"smooth"});
+window.scrollTo({top:0,behavior:"smooth"});
 }
 function openSport(sport) {
 showSport(sport);

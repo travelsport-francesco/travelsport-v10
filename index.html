@@ -157,6 +157,26 @@ grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 gap: 18px;
 margin-top: 20px;
 }
+.event-photo {
+width: calc(100% + 40px);
+height: 145px;
+object-fit: cover;
+margin: -20px -20px 16px;
+border-radius: 14px 14px 0 0;
+background: linear-gradient(135deg, #102d50, #c49a45);
+}
+.event-photo-fallback {
+width: calc(100% + 40px);
+height: 145px;
+margin: -20px -20px 16px;
+border-radius: 14px 14px 0 0;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 42px;
+background: linear-gradient(135deg, #102d50, #c49a45);
+color: white;
+}
 .card {
 border: 1px solid #e6edf2;
 border-radius: 15px;
@@ -794,6 +814,47 @@ container.appendChild(card);
 }
 
 // =====================================
+// PHOTOS DES STADES ET CIRCUITS
+// =====================================
+function addVenuePhoto(card, venue, fallbackEmoji) {
+const fallback = document.createElement("div");
+fallback.className = "event-photo-fallback";
+fallback.textContent = fallbackEmoji;
+fallback.setAttribute("aria-label", "Photo du lieu indisponible");
+card.prepend(fallback);
+if (!venue) return;
+const params = new URLSearchParams({
+action: "query",
+generator: "search",
+gsrsearch: venue,
+gsrnamespace: "6",
+gsrlimit: "1",
+prop: "imageinfo",
+iiprop: "url",
+iiurlwidth: "900",
+format: "json",
+origin: "*"
+});
+fetch("https://commons.wikimedia.org/w/api.php?" + params.toString())
+.then(response => response.json())
+.then(data => {
+const pages = data && data.query && data.query.pages
+? Object.values(data.query.pages) : [];
+const imageUrl = pages[0] && pages[0].imageinfo &&
+pages[0].imageinfo[0] && pages[0].imageinfo[0].thumburl;
+if (!imageUrl) return;
+const image = document.createElement("img");
+image.className = "event-photo";
+image.alt = "Photo de " + venue;
+image.loading = "lazy";
+image.src = imageUrl;
+image.onerror = () => image.remove();
+fallback.replaceWith(image);
+})
+.catch(() => {});
+}
+
+// =====================================
 // FORMATAGE DES DATES
 // =====================================
 function formatDate(value) {
@@ -863,6 +924,12 @@ match.home + " " + match.away
 ),
 t("tickets")
 );
+const card = container.lastElementChild;
+addVenuePhoto(
+card,
+match.venue || match.stadium || ((match.home || "") + " stadium"),
+"⚽"
+);
 });
 document.getElementById("footballStatus").textContent =
 matches.length + " " + t("matchesAvailable");
@@ -920,6 +987,12 @@ race.name || "Grand Prix",
 formatDate(race.utcDate),
 "https://www.formula1.com/en/racing",
 t("f1Tickets")
+);
+const card = container.lastElementChild;
+addVenuePhoto(
+card,
+race.circuit || race.name || "",
+"🏎️"
 );
 });
 document.getElementById("f1Status").textContent =

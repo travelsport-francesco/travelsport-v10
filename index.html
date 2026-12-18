@@ -1338,7 +1338,7 @@ tried.add(chosen.info.thumburl);
 const image=document.createElement("img");
 image.className="event-photo";
 image.alt="Photo de "+venue+(city?", "+city:"");
-image.loading="lazy";
+image.loading="eager";
 image.decoding="async";
 image.src=chosen.info.thumburl;
 const loaded=await new Promise(resolve=>{

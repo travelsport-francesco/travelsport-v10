@@ -1,6 +1,6 @@
 // TRAVELSPORT V9 - Football Cloudflare
 
-const codes = ["FL1", "PL", "PD", "SA", "BL1"];
+const codes = ["FL1", "PL", "PD", "SA", "BL1", "CL"];
 
 export async function onRequest(context) {
 

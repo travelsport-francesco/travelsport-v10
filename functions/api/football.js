@@ -4,17 +4,31 @@ const competitions = ["2015", "2021", "2014", "2019", "2002", "2001"];
 const codesById = { "2015": "FL1", "2021": "PL", "2014": "PD", "2019": "SA", "2002": "BL1", "2001": "CL" };
 
 export async function onRequest(context) {
-  const token = context.env.FOOTBALL_DATA_TOKEN;
-  if (!token) {
-    return Response.json({ error: "Clé API football non configurée." }, { status: 503 });
+  const kv = context.env.F1_CACHE;
+  if (!kv) {
+    return Response.json({ error: "Stockage des calendriers non configuré." }, { status: 503 });
   }
 
-  const cache = caches.default;
-  const cacheKey = new Request(new URL("/__travelsport_cache/football-v5", context.request.url).toString());
+  const now = Date.now();
+  const cacheKey = "football_calendar";
+  let saved = null;
   try {
-    const cached = await cache.match(cacheKey);
-    if (cached) return cached;
-  } catch (error) {}
+    saved = await kv.get(cacheKey, "json");
+  } catch (error) {
+    console.error("Lecture du calendrier football :", error);
+  }
+
+  if (saved && Array.isArray(saved.matches) && now - saved.updatedAt < 10 * 24 * 60 * 60 * 1000) {
+    return Response.json({ matches: saved.matches, cached: true });
+  }
+
+  const token = context.env.FOOTBALL_DATA_TOKEN;
+  if (!token) {
+    if (saved && Array.isArray(saved.matches)) {
+      return Response.json({ matches: saved.matches, cached: true, warning: "Clé API indisponible ; anciennes données conservées." });
+    }
+    return Response.json({ error: "Clé API football non configurée." }, { status: 503 });
+  }
 
   try {
     const today = new Date();
@@ -81,15 +95,17 @@ export async function onRequest(context) {
     }));
     matches.sort((a, b) => new Date(a.utcDate) - new Date(b.utcDate));
 
-    const result = Response.json(
-      { matches, unavailable: [], warning: null },
-      { headers: { "Cache-Control": "public, max-age=600" } }
-    );
-    try {
-      context.waitUntil(cache.put(cacheKey, result.clone()));
-    } catch (error) {}
-    return result;
+    await kv.put(cacheKey, JSON.stringify({ updatedAt: now, matches }));
+    return Response.json({ matches, unavailable: [], warning: null });
   } catch (error) {
+    console.error("ERREUR FOOTBALL TRAVELSPORT :", error);
+    if (saved && Array.isArray(saved.matches)) {
+      return Response.json({
+        matches: saved.matches,
+        cached: true,
+        warning: "Le fournisseur est momentanément indisponible ; dernières données conservées."
+      });
+    }
     return Response.json(
       { error: "Impossible de joindre le fournisseur de données football. Réessaie dans quelques minutes." },
       { status: 502 }

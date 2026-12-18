@@ -322,8 +322,10 @@ header {
   text-align:center;
   color:#fffdf8;
   background:
-    linear-gradient(115deg,rgba(5,16,27,.98),rgba(12,37,55,.94) 58%,rgba(29,48,59,.92)),
+    linear-gradient(105deg,rgba(5,16,27,.94) 0%,rgba(8,27,43,.78) 52%,rgba(8,21,34,.48) 100%),
+    url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=2000&q=85") center 48% / cover no-repeat,
     var(--navy);
+  min-height:460px;
 }
 header::before, header::after {
   content:"";
@@ -355,6 +357,30 @@ header p { color:#d5d9d9;font-size:clamp(16px,2vw,20px);margin:0;letter-spacing:
   margin-top:27px;padding:10px 18px;
   border:1px solid rgba(199,166,106,.52);border-radius:999px;
   color:#e4c995;font-size:11px;font-weight:700;letter-spacing:2px;
+}
+.hero-actions {
+  display:flex;justify-content:center;flex-wrap:wrap;gap:13px;
+  margin:32px auto 0;
+}
+.hero-cta {
+  min-height:52px;padding:15px 24px;border-radius:999px;
+  font-size:14px;font-weight:800;letter-spacing:.2px;
+  transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.hero-cta:hover { transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.24); }
+.hero-cta-primary {
+  border:1px solid #e5c98f;background:#c7a66a;color:#101d28;
+}
+.hero-cta-primary:hover { background:#e0c18a; }
+.hero-cta-secondary {
+  border:1px solid rgba(255,253,248,.65);
+  background:rgba(8,21,34,.34);color:#fffdf8;
+  backdrop-filter:blur(8px);
+}
+.hero-cta-secondary:hover { background:rgba(255,253,248,.14); }
+header .hero-note {
+  margin:20px auto 0;max-width:620px;
+  color:rgba(255,253,248,.78);font-size:13px;line-height:1.6;
 }
 nav {
   position:relative;z-index:2;
@@ -430,9 +456,11 @@ footer {
 }
 footer strong { color:#e4c995;letter-spacing:2px; }
 @media (max-width:600px) {
-  header { padding:22px 15px 58px; }
+  header { padding:22px 15px 64px;min-height:0;background-position:center; }
   .header-top { justify-content:center; }
   .logo { margin-top:28px;letter-spacing:1px; }
+  .hero-actions { max-width:360px;gap:10px; }
+  .hero-cta { width:100%; }
   nav { width:calc(100% - 34px);max-width:420px; }
   nav button { flex:1;padding:13px 12px;font-size:13px; }
   main { margin:30px auto;padding:0 14px; }
@@ -462,6 +490,17 @@ aria-label="Choisir la langue">
 <div class="header-badge" data-i18n="badge">
 VOYAGE • SPORT • ÉMOTION
 </div>
+<div class="hero-actions">
+<button class="hero-cta hero-cta-primary" type="button"
+onclick="openSport('football')" data-i18n="heroFootball">
+⚽ Explorer le football
+</button>
+<button class="hero-cta hero-cta-secondary" type="button"
+onclick="openSport('f1')" data-i18n="heroF1">
+🏎️ Découvrir la Formule 1
+</button>
+</div>
+<p class="hero-note" data-i18n="heroNote">Les grands événements sportifs deviennent vos prochaines destinations.</p>
 </header>
 <nav>
 <button id="footballButton" class="active"
@@ -593,6 +632,9 @@ Le sport vous fait voyager. TravelSport vous accompagne.
 const translations = {
 fr: {
 tagline: "Le sport, votre prochain voyage",
+heroFootball: "⚽ Explorer le football",
+heroF1: "🏎️ Découvrir la Formule 1",
+heroNote: "Les grands événements sportifs deviennent vos prochaines destinations.",
 badge: "VOYAGE • SPORT • ÉMOTION",
 footballButton: "⚽ Football",
 f1Button: "🏎️ Formule 1",
@@ -627,6 +669,9 @@ f1Tickets: "🎟️ Calendrier et billetterie F1"
 },
 en: {
 tagline: "Sport is your next journey",
+heroFootball: "⚽ Explore football",
+heroF1: "🏎️ Discover Formula 1",
+heroNote: "Turn major sporting events into your next destinations.",
 badge: "TRAVEL • SPORT • EMOTION",
 footballButton: "⚽ Football",
 f1Button: "🏎️ Formula 1",
@@ -661,6 +706,9 @@ f1Tickets: "🎟️ F1 calendar and tickets"
 },
 es: {
 tagline: "El deporte, tu próximo viaje",
+heroFootball: "⚽ Explorar el fútbol",
+heroF1: "🏎️ Descubrir la Fórmula 1",
+heroNote: "Convierte los grandes eventos deportivos en tus próximos destinos.",
 badge: "VIAJE • DEPORTE • EMOCIÓN",
 footballButton: "⚽ Fútbol",
 f1Button: "🏎️ Fórmula 1",
@@ -695,6 +743,9 @@ f1Tickets: "🎟️ Calendario y entradas F1"
 },
 it: {
 tagline: "Lo sport, il tuo prossimo viaggio",
+heroFootball: "⚽ Esplora il calcio",
+heroF1: "🏎️ Scopri la Formula 1",
+heroNote: "Trasforma i grandi eventi sportivi nelle tue prossime destinazioni.",
 badge: "VIAGGIO • SPORT • EMOZIONE",
 footballButton: "⚽ Calcio",
 f1Button: "🏎️ Formula 1",
@@ -779,6 +830,12 @@ changeLanguage(event.target.value);
 // =====================================
 // NAVIGATION
 // =====================================
+function openSport(sport) {
+showSport(sport);
+const target = document.getElementById(sport === "f1" ? "f1" : "football");
+if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 function showSport(sport) {
 document.getElementById("football").classList.toggle(
 "hidden", sport !== "football"

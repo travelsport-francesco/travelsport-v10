@@ -1,6 +1,7 @@
 // TRAVELSPORT V9 - Football Cloudflare
 
-const codes = ["FL1", "PL", "PD", "SA", "BL1", "CL"];
+const competitions = ["2015", "2021", "2014", "2019", "2002", "2001"];
+const codesById = { "2015": "FL1", "2021": "PL", "2014": "PD", "2019": "SA", "2002": "BL1", "2001": "CL" };
 
 export async function onRequest(context) {
   const token = context.env.FOOTBALL_DATA_TOKEN;
@@ -9,7 +10,7 @@ export async function onRequest(context) {
   }
 
   const cache = caches.default;
-  const cacheKey = new Request(new URL("/__travelsport_cache/football-v3", context.request.url).toString());
+  const cacheKey = new Request(new URL("/__travelsport_cache/football-v4", context.request.url).toString());
   try {
     const cached = await cache.match(cacheKey);
     if (cached) return cached;
@@ -22,7 +23,7 @@ export async function onRequest(context) {
     future.setUTCDate(future.getUTCDate() + 365);
     const dateTo = future.toISOString().slice(0, 10);
     const url = "https://api.football-data.org/v4/matches?competitions=" +
-      encodeURIComponent(codes.join(",")) + "&status=SCHEDULED&dateFrom=" +
+      encodeURIComponent(competitions.join(",")) + "&status=SCHEDULED&dateFrom=" +
       dateFrom + "&dateTo=" + dateTo;
     const response = await fetch(url, {
       headers: { "X-Auth-Token": token }
@@ -40,7 +41,7 @@ export async function onRequest(context) {
 
     const data = await response.json();
     const matches = (data.matches || []).filter(match => match.utcDate).map(match => ({
-      competition: match.competition?.code || "",
+      competition: match.competition?.code || codesById[String(match.competition?.id)] || "",
       home: match.homeTeam?.name || "Équipe à confirmer",
       away: match.awayTeam?.name || "Équipe à confirmer",
       utcDate: match.utcDate,

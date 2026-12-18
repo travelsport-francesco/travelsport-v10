@@ -31,30 +31,44 @@ export async function onRequest(context) {
   }
 
   try {
+    // football-data.org limite chaque recherche à 10 jours maximum.
+    // On récupère donc les 90 prochains jours en 9 tranches de 10 jours.
     const today = new Date();
-    const dateFrom = today.toISOString().slice(0, 10);
-    const future = new Date(today);
-    future.setUTCDate(future.getUTCDate() + 89);
-    const dateTo = future.toISOString().slice(0, 10);
-    const url = "https://api.football-data.org/v4/matches?competitions=" +
-      encodeURIComponent(competitions.join(",")) + "&status=SCHEDULED&dateFrom=" +
-      dateFrom + "&dateTo=" + dateTo;
-    const response = await fetch(url, {
-      headers: { "X-Auth-Token": token }
-    });
+    const rangeEnd = new Date(today);
+    rangeEnd.setUTCDate(rangeEnd.getUTCDate() + 89);
+    const allMatches = [];
+    let batchStart = new Date(today);
 
-    if (!response.ok) {
-      const retryAfter = response.headers.get("Retry-After");
-      const providerDetails = (await response.text()).slice(0, 500);
-      const message = response.status === 429
-        ? "La limite de requêtes de l'API football est temporairement atteinte. Réessaie dans quelques minutes."
-        : "Le fournisseur de données football a répondu HTTP " + response.status + ". Détail : " + providerDetails;
-      return Response.json({ error: message, retryAfter }, {
-        status: response.status === 429 ? 503 : response.status
+    while (batchStart <= rangeEnd) {
+      const batchEnd = new Date(batchStart);
+      batchEnd.setUTCDate(batchEnd.getUTCDate() + 9);
+      if (batchEnd > rangeEnd) batchEnd.setTime(rangeEnd.getTime());
+
+      const dateFrom = batchStart.toISOString().slice(0, 10);
+      const dateTo = batchEnd.toISOString().slice(0, 10);
+      const url = "https://api.football-data.org/v4/matches?competitions=" +
+        encodeURIComponent(competitions.join(",")) + "&status=SCHEDULED&dateFrom=" +
+        dateFrom + "&dateTo=" + dateTo;
+      const response = await fetch(url, {
+        headers: { "X-Auth-Token": token }
       });
-    }
 
-    const data = await response.json();
+      if (!response.ok) {
+        const retryAfter = response.headers.get("Retry-After");
+        const providerDetails = (await response.text()).slice(0, 500);
+        const message = response.status === 429
+          ? "La limite de requêtes de l'API football est temporairement atteinte. Réessaie dans quelques minutes."
+          : "Le fournisseur de données football a répondu HTTP " + response.status + ". Détail : " + providerDetails;
+        return Response.json({ error: message, retryAfter }, {
+          status: response.status === 429 ? 503 : response.status
+        });
+      }
+
+      const batchData = await response.json();
+      allMatches.push(...(batchData.matches || []));
+      batchStart = new Date(batchEnd);
+      batchStart.setUTCDate(batchStart.getUTCDate() + 1);
+    }
 
     // Les fiches équipes contiennent le stade habituel (venue).
     // Cette liste est mise en cache 24 h pour limiter les appels API.
@@ -85,7 +99,7 @@ export async function onRequest(context) {
       console.error("Récupération des stades des équipes :", error);
     }
 
-    const matches = (data.matches || []).filter(match => match.utcDate).map(match => ({
+    const matches = allMatches.filter(match => match.utcDate).map(match => ({
       competition: match.competition?.code || codesById[String(match.competition?.id)] || "",
       home: match.homeTeam?.name || "Équipe à confirmer",
       away: match.awayTeam?.name || "Équipe à confirmer",

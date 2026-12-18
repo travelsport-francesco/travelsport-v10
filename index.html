@@ -685,6 +685,20 @@ footer strong { color:#e4c995;letter-spacing:2px; }
   .card,.package-builder,.booking-panel{min-width:0;max-width:100%}
   img,video,iframe{max-width:100%}
 }
+
+.contact-section{max-width:900px;margin:34px auto;padding:36px 28px;background:#fffdf8;border:1px solid rgba(199,166,106,.28);border-radius:22px;box-shadow:0 16px 42px rgba(8,21,34,.07)}
+.contact-inner{max-width:680px;margin:auto}
+.contact-inner h2{margin:10px 0;color:#081522;font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,3vw,34px)}
+.contact-inner>p{color:#65717b;line-height:1.7}
+.contact-form{display:grid;gap:9px;margin-top:22px}
+.contact-form label{margin-top:7px;color:#243746;font-size:13px;font-weight:700}
+.contact-form input,.contact-form textarea{width:100%;min-width:0;padding:13px 15px;border:1px solid #e4e1d9;border-radius:11px;background:#f4f3ef;color:#53616c;font:inherit}
+.contact-form textarea{resize:vertical}
+.contact-form button{margin-top:10px;padding:14px 18px;border:0;border-radius:999px;background:#a9a39a;color:#fff;font-weight:800;cursor:not-allowed}
+.contact-note{font-size:12px!important;color:#8a8e91!important}
+.footer-contact-link{color:#e4c995;font-weight:700;text-decoration:none}
+.footer-contact-link:hover{text-decoration:underline}
+@media(max-width:600px){.contact-section{margin:20px 12px;padding:26px 18px}}
 </style>
 </head>
 <body>
@@ -894,13 +908,29 @@ target="_blank" rel="noopener">
 </div>
 </section>
 </main>
+<section id="contact" class="contact-section" aria-labelledby="contactTitle">
+  <div class="contact-inner">
+    <span class="presentation-eyebrow">RESTONS EN CONTACT</span>
+    <h2 id="contactTitle">Contactez TravelSport</h2>
+    <p>Une question, une suggestion ou besoin d’un renseignement ? Notre formulaire de contact sera bientôt disponible.</p>
+    <form class="contact-form" onsubmit="event.preventDefault();">
+      <label for="contactName">Votre nom</label>
+      <input id="contactName" name="name" type="text" autocomplete="name" placeholder="Votre nom" disabled>
+      <label for="contactEmail">Votre adresse e-mail</label>
+      <input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="exemple@email.com" disabled>
+      <label for="contactSubject">Sujet</label>
+      <input id="contactSubject" name="subject" type="text" placeholder="Objet de votre message" disabled>
+      <label for="contactMessage">Votre message</label>
+      <textarea id="contactMessage" name="message" rows="5" placeholder="Écrivez votre message ici..." disabled></textarea>
+      <button type="submit" disabled>Envoi bientôt disponible</button>
+    </form>
+    <p class="contact-note">Le formulaire est en préparation. L’envoi sera activé lorsque l’adresse e-mail professionnelle de TravelSport sera configurée.</p>
+  </div>
+</section>
 <footer>
 <strong>TRAVELSPORT</strong> • <span data-i18n="footer">Football & Formule 1</span>
 <br>
-<span data-i18n="footerTagline">
-Le sport vous fait voyager. TravelSport vous accompagne.
-</span>
-</footer>
+<span data-i18n="footerTagline">\nLe sport vous fait voyager. TravelSport vous accompagne.\n</span><br>\n<a class="footer-contact-link" href="#contact">Contact</a>\n</footer>
 <div id="bookingOverlay" class="booking-overlay" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
 <div class="booking-panel">
 <button class="booking-close" type="button" aria-label="Fermer" onclick="closeBookingPanel()">×</button>

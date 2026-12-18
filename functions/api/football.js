@@ -10,7 +10,7 @@ export async function onRequest(context) {
   }
 
   const now = Date.now();
-  const cacheKey = "football_calendar";
+  const cacheKey = "football_calendar_venues_v2";
   let saved = null;
   try {
     saved = await kv.get(cacheKey, "json");

@@ -630,6 +630,20 @@ footer strong { color:#e4c995;letter-spacing:2px; }
 @media(max-width:850px) { .sport-picker-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .sport-tile { height:165px; } }
 @media(max-width:480px) { .sport-picker { width:100%; margin-top:24px; } .sport-picker-grid { gap:10px; } .sport-tile { height:145px; border-radius:14px; } .sport-tile-label { left:11px; bottom:12px; font-size:14px; } .sport-tile-arrow { right:9px; bottom:9px; width:25px; height:25px; } }
 
+
+/* Correctif centrage mobile TravelSport */
+@media(max-width:600px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  body{margin:0 auto}
+  header,main,footer{width:100%;max-width:100%;margin-left:auto;margin-right:auto}
+  main{padding-left:14px;padding-right:14px}
+  section,.presentation-section{width:auto;max-width:100%;margin-left:0;margin-right:0}
+  .home-intro{width:100%;max-width:100%;margin-left:auto;margin-right:auto}
+  .grid,.travel-grid,.sport-picker-grid{width:100%;min-width:0;grid-template-columns:minmax(0,1fr)}
+  .sport-picker{width:calc(100% - 28px);max-width:100%;margin-left:auto;margin-right:auto}
+  .card,.package-builder,.booking-panel{min-width:0;max-width:100%}
+  img,video,iframe{max-width:100%}
+}
 </style>
 </head>
 <body>

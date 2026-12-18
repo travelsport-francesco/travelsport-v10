@@ -699,6 +699,18 @@ footer strong { color:#e4c995;letter-spacing:2px; }
 .footer-contact-link{color:#e4c995;font-weight:700;text-decoration:none}
 .footer-contact-link:hover{text-decoration:underline}
 @media(max-width:600px){.contact-section{margin:20px 12px;padding:26px 18px}}
+
+.faq-section{max-width:900px;margin:34px auto;padding:36px 28px;background:#fffdf8;border:1px solid rgba(199,166,106,.28);border-radius:22px;box-shadow:0 16px 42px rgba(8,21,34,.07)}
+.faq-inner{max-width:720px;margin:auto}
+.faq-inner h2{margin:10px 0;color:#081522;font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,3vw,34px)}
+.faq-intro{color:#65717b;line-height:1.7;margin-bottom:22px}
+.faq-item{margin:10px 0;border:1px solid #e8dfce;border-radius:13px;background:#fff;overflow:hidden}
+.faq-item summary{position:relative;padding:16px 46px 16px 17px;color:#10283b;font-weight:750;cursor:pointer;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";position:absolute;right:17px;top:50%;transform:translateY(-50%);color:#9b7842;font-size:22px}
+.faq-item[open] summary::after{content:"−"}
+.faq-item p{margin:0;padding:0 17px 17px;color:#65717b;font-size:14px;line-height:1.7}
+@media(max-width:600px){.faq-section{margin:20px 12px;padding:26px 18px}}
 </style>
 </head>
 <body>
@@ -908,6 +920,37 @@ target="_blank" rel="noopener">
 </div>
 </section>
 </main>
+<section id="faq" class="faq-section" aria-labelledby="faqTitle">
+  <div class="faq-inner">
+    <span class="presentation-eyebrow">VOS QUESTIONS, NOS RÉPONSES</span>
+    <h2 id="faqTitle">Foire aux questions</h2>
+    <p class="faq-intro">Les informations essentielles pour préparer votre prochaine expérience sportive avec TravelSport.</p>
+    <details class="faq-item">
+      <summary>Comment trouver un événement sportif ?</summary>
+      <p>Choisissez Football, Formule 1, Tennis ou MotoGP sur la page d’accueil. Consultez les événements et les dates proposés dans chaque rubrique.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Comment rechercher des billets ?</summary>
+      <p>Ouvrez la fiche de l’événement qui vous intéresse, puis utilisez le lien de recherche de billets. Vérifiez toujours les conditions, le vendeur et la disponibilité directement auprès de la billetterie.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Comment organiser le transport et l’hébergement ?</summary>
+      <p>Depuis le panneau de préparation du voyage, indiquez votre ville de départ et vos dates. Vous pourrez ensuite consulter les recherches de train, d’avion, de voiture et d’hébergement auprès de prestataires externes.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Les prix des packs sont-ils définitifs ?</summary>
+      <p>Non. Les montants des packs Économique, Confort et Premium affichés actuellement sont indicatifs et servent uniquement d’exemples. Ils ne constituent pas une offre ferme ni un devis.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Puis-je réserver et payer directement sur TravelSport ?</summary>
+      <p>Pas pour le moment. TravelSport est en préparation : les liens de réservation redirigent vers des sites externes. Aucun paiement ni aucune réservation ne sont encaissés ou confirmés par TravelSport à ce stade.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Les événements et les disponibilités sont-ils garantis ?</summary>
+      <p>Les calendriers et informations peuvent évoluer. Vérifiez les dates, lieux, horaires et disponibilités auprès des organisateurs et prestataires officiels avant de réserver.</p>
+    </details>
+  </div>
+</section>
 <section id="contact" class="contact-section" aria-labelledby="contactTitle">
   <div class="contact-inner">
     <span class="presentation-eyebrow">RESTONS EN CONTACT</span>
@@ -930,7 +973,7 @@ target="_blank" rel="noopener">
 <footer>
 <strong>TRAVELSPORT</strong> • <span data-i18n="footer">Football & Formule 1</span>
 <br>
-<span data-i18n="footerTagline">\nLe sport vous fait voyager. TravelSport vous accompagne.\n</span><br>\n<a class="footer-contact-link" href="#contact">Contact</a>\n</footer>
+<span data-i18n="footerTagline">\nLe sport vous fait voyager. TravelSport vous accompagne.\n</span><br>\n<a class="footer-contact-link" href="#faq">FAQ</a> • <a class="footer-contact-link" href="#contact">Contact</a>\n</footer>
 <div id="bookingOverlay" class="booking-overlay" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
 <div class="booking-panel">
 <button class="booking-close" type="button" aria-label="Fermer" onclick="closeBookingPanel()">×</button>

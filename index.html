@@ -932,6 +932,12 @@ Le sport vous fait voyager. TravelSport vous accompagne.
 </div>
 
 <script>
+// Après actualisation, toujours revenir en haut de la page.
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.addEventListener("pageshow", () => {
+  document.documentElement.style.scrollBehavior = "auto";
+  window.scrollTo(0, 0);
+});
 // =====================================
 // TRAVELSPORT - LANGUES
 // =====================================

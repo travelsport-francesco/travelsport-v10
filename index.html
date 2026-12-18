@@ -1293,16 +1293,24 @@ fallback.textContent=fallbackEmoji;
 fallback.setAttribute("aria-label","Photo du lieu indisponible");
 card.prepend(fallback);
 if(!venue)return;
-const subject=kind==="circuit"?"circuit motorsport":"stadium arena tennis";
+
+const isCircuit=kind==="circuit";
+const subject=isCircuit?"race circuit motorsport":"tennis stadium arena";
 const searches=[
 [venue,city,country].filter(Boolean).join(" "),
+[venue,city,isCircuit?"race track":"sports stadium"].filter(Boolean).join(" "),
 [venue,subject].filter(Boolean).join(" ")
 ];
+const clean=value=>(value||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");
+const venueWords=clean(venue).split(/[^a-z0-9]+/).filter(w=>w.length>3);
+const cityWords=clean(city).split(/[^a-z0-9]+/).filter(w=>w.length>3);
+
 const loadImageResults=async()=>{
+const tried=new Set();
 for(const search of searches){
 try{
 const params=new URLSearchParams({
-action:"query",generator:"search",gsrsearch:search,gsrnamespace:"6",gsrlimit:"10",
+action:"query",generator:"search",gsrsearch:search,gsrnamespace:"6",gsrlimit:"18",
 prop:"imageinfo",iiprop:"url|extmetadata",iiurlwidth:"1000",format:"json",origin:"*"
 });
 const response=await fetch("https://commons.wikimedia.org/w/api.php?"+params.toString());
@@ -1311,25 +1319,37 @@ const data=await response.json();
 const pages=data&&data.query&&data.query.pages?Object.values(data.query.pages):[];
 const ranked=pages.map(page=>{
 const info=page.imageinfo&&page.imageinfo[0];
-if(!info||!info.thumburl)return null;
+if(!info||!info.thumburl||!/^image\\/(jpeg|png|webp)/i.test(info.mime||""))return null;
 const title=(page.title||"").replace(/^File:/i,"");
-const lower=title.toLowerCase();
+const lower=clean(title);
 let score=0;
-const words=venue.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>3);
-words.forEach(word=>{if(lower.includes(word))score+=4;});
-if(city&&lower.includes(city.toLowerCase()))score+=3;
-if(country&&lower.includes(country.toLowerCase()))score+=2;
-if(/stadium|stadion|arena|court|circuit|track|grandstand|tennis centre|tennis center/i.test(lower))score+=2;
-if(/logo|map|flag|poster|ticket|diagram|plan|badge/i.test(lower))score-=8;
+venueWords.forEach(word=>{if(lower.includes(word))score+=5;});
+cityWords.forEach(word=>{if(lower.includes(word))score+=3;});
+if(country&&lower.includes(clean(country)))score+=2;
+if(isCircuit&&/circuit|race track|racetrack|grand prix|motogp|formula|paddock/i.test(lower))score+=4;
+if(!isCircuit&&/stadium|stadion|arena|tennis|court|roland garros|wimbledon|open/i.test(lower))score+=4;
+if(/logo|map|flag|poster|ticket|diagram|plan|badge|inside view|model/i.test(lower))score-=10;
 return {info,title,score};
 }).filter(Boolean).sort((a,b)=>b.score-a.score);
-if(!ranked.length)continue;
+
 for(const chosen of ranked){
+if(tried.has(chosen.info.thumburl))continue;
+tried.add(chosen.info.thumburl);
 const image=document.createElement("img");
 image.className="event-photo";
-image.alt="Photo du lieu "+venue+(city?", "+city:"");
+image.alt="Photo de "+venue+(city?", "+city:"");
 image.loading="lazy";
 image.decoding="async";
+image.src=chosen.info.thumburl;
+const loaded=await new Promise(resolve=>{
+let settled=false;
+const finish=value=>{if(settled)return;settled=true;resolve(value);};
+image.onload=()=>finish(true);
+image.onerror=()=>finish(false);
+setTimeout(()=>finish(false),9000);
+});
+if(!loaded)continue;
+if(!fallback.isConnected)return;
 const meta=chosen.info.extmetadata||{};
 const artist=meta.Artist&&meta.Artist.value?meta.Artist.value.replace(/<[^>]*>/g,"").trim():"";
 const license=meta.LicenseShortName&&meta.LicenseShortName.value?meta.LicenseShortName.value.trim():"";
@@ -1340,9 +1360,8 @@ credit.target="_blank";
 credit.rel="noopener noreferrer";
 credit.textContent=[artist,license,"Wikimedia Commons"].filter(Boolean).join(" · ");
 credit.addEventListener("click",event=>event.stopPropagation());
-image.onload=()=>{if(fallback.isConnected){fallback.replaceWith(image);image.after(credit);}};
-image.onerror=()=>image.remove();
-image.src=chosen.info.thumburl;
+fallback.replaceWith(image);
+image.after(credit);
 return;
 }
 }catch(error){continue;}

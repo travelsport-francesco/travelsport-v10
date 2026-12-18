@@ -463,6 +463,22 @@ font-weight:800;transition:transform .18s,border-color .18s;
 .booking-link .booking-icon { font-size:25px; }
 .booking-link small { display:block;margin-top:3px;color:#78838b;font-size:12px;font-weight:500; }
 .booking-disclaimer { display:block;margin-top:16px;color:#879099;font-size:11px;line-height:1.5; }
+.package-builder { margin:8px 0 18px;padding:16px;border:1px solid #e8dfce;border-radius:16px;background:#faf7f0; }
+.package-builder h3 { margin:0 0 6px;color:#10283d;font-size:18px; }
+.package-intro { margin:0 0 14px!important;font-size:12px; }
+.package-travelers { display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 16px;font-size:13px;font-weight:700; }
+.package-travelers input { width:76px;padding:9px;border:1px solid #d9d1c4;border-radius:9px;font:inherit; }
+.package-options { display:grid;gap:10px; }
+.package-option { padding:13px;border:1px solid #e4dccf;border-radius:12px;background:white; }
+.package-option.is-selected { border:2px solid #b18b4e;background:#fffaf0; }
+.package-option h4 { margin:0 0 5px;color:#10283d; }
+.package-option p { margin:0 0 8px!important;font-size:12px; }
+.package-price { font-size:21px;font-weight:800;color:#8b682f; }
+.package-price small { font-size:11px;font-weight:500;color:#78838b; }
+.package-option button { margin-top:9px;padding:9px 13px;border:0;border-radius:9px;background:#10283d;color:white;font-weight:700;cursor:pointer; }
+.package-summary { margin-top:12px;padding:12px;border-radius:10px;background:#10283d;color:white;font-size:13px;line-height:1.5; }
+.package-summary strong { color:#f0d7a8; }
+
 @media(max-width:600px) { .booking-panel { padding:23px 18px;border-radius:18px; } }
 
 .hidden { display:none!important; }
@@ -662,6 +678,13 @@ Le sport vous fait voyager. TravelSport vous accompagne.
 <p id="bookingSubtitle"></p>
 <label for="bookingDeparture" id="bookingDepartureLabel" style="display:block;margin:0 0 7px;font-size:13px;font-weight:700;color:#152a3b"></label>
 <input id="bookingDeparture" type="text" autocomplete="address-level2" style="width:100%;margin:0 0 16px" />
+<section id="packageBuilder" class="package-builder" aria-label="Formules de voyage">
+<h3 id="packageHeading"></h3>
+<p id="packageIntro" class="package-intro"></p>
+<label class="package-travelers"><span id="packageTravelersLabel"></span><input id="packageTravelers" type="number" min="1" max="9" value="1" /></label>
+<div id="packageOptions" class="package-options"></div>
+<div id="packageSummary" class="package-summary" aria-live="polite"></div>
+</section>
 <div id="bookingLinks" class="booking-links"></div>
 <small class="booking-disclaimer" id="bookingDisclaimer"></small>
 </div>
@@ -724,6 +747,7 @@ bookingTicketsHint: "Rechercher la billetterie de cet événement",
 bookingTransportHint: "Comparer les options pour rejoindre la destination",
 bookingStayHint: "Trouver un hébergement à proximité",
 bookingDisclaimer: "Les réservations et paiements sont effectués sur les sites des partenaires. Vérifiez les dates, disponibilités et conditions avant de payer.",
+packageHeading: "Choisissez votre formule", packageIntro: "Trois packs préparés, avec un prix indicatif par personne.", packageTravelers: "Nombre de voyageurs", packageEco: "Économique", packageComfort: "Confort", packagePremium: "Premium", packageTicket: "Billet", packageTransport: "Transport", packageHotel: "Hébergement", packagePerPerson: "par personne", packageChoose: "Choisir cette formule", packageSelected: "Formule sélectionnée", packageTotal: "Total indicatif pour", packagePeople: "voyageur(s)", packageDisclaimer: "Prix fictifs de démonstration, non contractuels. Aucune réservation ni aucun paiement n'est effectué.",
 bookingOpen: "Organiser mon voyage"
 },
 en: {
@@ -778,6 +802,7 @@ bookingTicketsHint: "Find ticket options for this event",
 bookingTransportHint: "Compare ways to reach the destination",
 bookingStayHint: "Find accommodation nearby",
 bookingDisclaimer: "Bookings and payments take place on partner websites. Check dates, availability and terms before paying.",
+packageHeading: "Choose your package", packageIntro: "Three ready-made packages, with an indicative price per person.", packageTravelers: "Number of travellers", packageEco: "Economy", packageComfort: "Comfort", packagePremium: "Premium", packageTicket: "Ticket", packageTransport: "Transport", packageHotel: "Accommodation", packagePerPerson: "per person", packageChoose: "Choose this package", packageSelected: "Selected package", packageTotal: "Indicative total for", packagePeople: "traveller(s)", packageDisclaimer: "Fictional demo prices, not binding. No booking or payment is made.",
 bookingOpen: "Plan my trip"
 },
 es: {
@@ -832,6 +857,7 @@ bookingTicketsHint: "Buscar entradas para este evento",
 bookingTransportHint: "Comparar opciones para llegar al destino",
 bookingStayHint: "Encontrar alojamiento cerca",
 bookingDisclaimer: "Las reservas y los pagos se realizan en las webs de los colaboradores. Comprueba fechas, disponibilidad y condiciones antes de pagar.",
+packageHeading: "Elige tu paquete", packageIntro: "Tres paquetes preparados, con precio orientativo por persona.", packageTravelers: "Número de viajeros", packageEco: "Económico", packageComfort: "Confort", packagePremium: "Premium", packageTicket: "Entrada", packageTransport: "Transporte", packageHotel: "Alojamiento", packagePerPerson: "por persona", packageChoose: "Elegir este paquete", packageSelected: "Paquete seleccionado", packageTotal: "Total orientativo para", packagePeople: "viajero(s)", packageDisclaimer: "Precios ficticios de demostración, no vinculantes. No se realiza ninguna reserva ni pago.",
 bookingOpen: "Organizar mi viaje"
 },
 it: {
@@ -886,6 +912,7 @@ bookingTicketsHint: "Cerca i biglietti per questo evento",
 bookingTransportHint: "Confronta le opzioni per raggiungere la destinazione",
 bookingStayHint: "Trova un alloggio nelle vicinanze",
 bookingDisclaimer: "Le prenotazioni e i pagamenti avvengono sui siti dei partner. Controlla date, disponibilità e condizioni prima di pagare.",
+packageHeading: "Scegli il tuo pacchetto", packageIntro: "Tre pacchetti già preparati, con prezzo indicativo a persona.", packageTravelers: "Numero di viaggiatori", packageEco: "Economico", packageComfort: "Comfort", packagePremium: "Premium", packageTicket: "Biglietto", packageTransport: "Trasporto", packageHotel: "Alloggio", packagePerPerson: "a persona", packageChoose: "Scegli questo pacchetto", packageSelected: "Pacchetto selezionato", packageTotal: "Totale indicativo per", packagePeople: "viaggiatore/i", packageDisclaimer: "Prezzi fittizi dimostrativi, non vincolanti. Non viene effettuata alcuna prenotazione né pagamento.",
 bookingOpen: "Organizza il mio viaggio"
 }
 };
@@ -997,6 +1024,59 @@ a.append(symbol, textWrap);
 return a;
 };
 title.textContent = t("bookingTitle");
+const packageHeading = document.getElementById("packageHeading");
+const packageIntro = document.getElementById("packageIntro");
+const travelersInput = document.getElementById("packageTravelers");
+const travelersLabel = document.getElementById("packageTravelersLabel");
+const packageOptions = document.getElementById("packageOptions");
+const packageSummary = document.getElementById("packageSummary");
+packageHeading.textContent = t("packageHeading");
+packageIntro.textContent = t("packageIntro");
+travelersLabel.textContent = t("packageTravelers");
+travelersInput.value = "1";
+const packages = [
+{name:"packageEco", ticket:90, transport:60, hotel:80},
+{name:"packageComfort", ticket:160, transport:100, hotel:140},
+{name:"packagePremium", ticket:300, transport:160, hotel:240}
+];
+let selectedPackage = 0;
+const renderPackages = () => {
+const count = Math.max(1, Math.min(9, Number.parseInt(travelersInput.value,10) || 1));
+travelersInput.value = String(count);
+packageOptions.replaceChildren();
+packages.forEach((pack,index) => {
+const card = document.createElement("article");
+card.className = "package-option" + (selectedPackage===index ? " is-selected" : "");
+const heading = document.createElement("h4");
+heading.textContent = t(pack.name);
+const details = document.createElement("p");
+details.textContent = t("packageTicket")+": "+pack.ticket+" € • "+t("packageTransport")+": "+pack.transport+" € • "+t("packageHotel")+": "+pack.hotel+" €";
+const price = document.createElement("div");
+price.className = "package-price";
+price.textContent = (pack.ticket+pack.transport+pack.hotel).toLocaleString() + " € ";
+const per = document.createElement("small");
+per.textContent = t("packagePerPerson");
+price.appendChild(per);
+const choose = document.createElement("button");
+choose.type = "button";
+choose.textContent = t("packageChoose");
+choose.addEventListener("click",()=>{ selectedPackage=index; renderPackages(); });
+card.append(heading,details,price,choose);
+packageOptions.appendChild(card);
+});
+const chosen=packages[selectedPackage];
+const perPerson=chosen.ticket+chosen.transport+chosen.hotel;
+packageSummary.textContent = t("packageSelected")+": "+t(chosen.name)+" — "+t("packageTotal")+" "+count+" "+t("packagePeople")+": ";
+const total=document.createElement("strong");
+total.textContent=(perPerson*count).toLocaleString()+" €";
+packageSummary.appendChild(total);
+const note=document.createElement("div");
+note.style.cssText="margin-top:6px;font-size:11px;color:#d9e0e5";
+note.textContent=t("packageDisclaimer");
+packageSummary.appendChild(note);
+};
+travelersInput.onchange = renderPackages;
+renderPackages();
 subtitle.textContent = eventTitle + (place ? " • " + place : "") + (dateText ? " • " + dateText : "");
 links.replaceChildren();
 const ticketUrl = "https://www.google.com/search?q=" + encodeURIComponent(ticketQuery || ("billetterie officielle " + eventTitle));

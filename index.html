@@ -566,6 +566,8 @@ onclick="showSport('football')" data-i18n="footballButton">
 onclick="showSport('f1')" data-i18n="f1Button">
 🏎️ Formule 1
 </button>
+<button id="tennisButton" onclick="showSport('tennis')" data-i18n="tennisButton">🎾 Grand Chelem</button>
+<button id="motogpButton" onclick="showSport('motogp')" data-i18n="motogpButton">🏍️ MotoGP</button>
 </nav>
 <main>
 <!-- FOOTBALL -->
@@ -589,6 +591,7 @@ Tous les championnats
 <option value="PD">Liga</option>
 <option value="SA">Serie A</option>
 <option value="BL1">Bundesliga</option>
+<option value="CL">Ligue des champions</option>
 </select>
 <select id="period">
 <option value="30" data-i18n="days30">
@@ -623,6 +626,17 @@ placeholder="Rechercher un Grand Prix ou un pays">
 Chargement du calendrier...
 </p>
 <div class="grid" id="races"></div>
+</section>
+
+<section id="tennis" class="hidden">
+<h2 data-i18n="tennisTitle">🎾 Tennis – les quatre tournois du Grand Chelem</h2>
+<p class="section-intro" data-i18n="tennisIntro">Les quatre grands rendez-vous du tennis mondial.</p>
+<p id="tennisStatus" class="status"></p><div class="grid" id="tennisEvents"></div>
+</section>
+<section id="motogp" class="hidden">
+<h2 data-i18n="motogpTitle">🏍️ Championnat du monde MotoGP</h2>
+<p class="section-intro" data-i18n="motogpIntro">Retrouvez les Grands Prix de la saison et préparez votre déplacement.</p>
+<p id="motogpStatus" class="status"></p><div class="grid" id="motogpEvents"></div>
 </section>
 
 <!-- VOYAGE -->
@@ -714,7 +728,7 @@ heroF1: "🏎️ Découvrir la Formule 1",
 heroNote: "Les grands événements sportifs deviennent vos prochaines destinations.",
 badge: "VOYAGE • SPORT • ÉMOTION",
 footballButton: "⚽ Football",
-f1Button: "🏎️ Formule 1",
+f1Button: "🏎️ Formule 1", tennisButton: "🎾 Tennis", motogpButton: "🏍️ MotoGP", tennisTitle: "🎾 Tennis – les quatre tournois du Grand Chelem", tennisIntro: "Les quatre grands rendez-vous du tennis mondial.", motogpTitle: "🏍️ Championnat du monde MotoGP", motogpIntro: "Retrouvez les Grands Prix de la saison et préparez votre déplacement.", eventPlanTrip: "Préparer mon voyage",
 footballTitle: "⚽ Football européen",
 footballIntro: "Retrouvez les prochains matchs et préparez votre déplacement pour vivre le football au plus près.",
 searchTeam: "Rechercher une équipe",
@@ -770,7 +784,7 @@ heroF1: "🏎️ Discover Formula 1",
 heroNote: "Turn major sporting events into your next destinations.",
 badge: "TRAVEL • SPORT • EMOTION",
 footballButton: "⚽ Football",
-f1Button: "🏎️ Formula 1",
+f1Button: "🏎️ Formula 1", tennisButton: "🎾 Grand Slam", motogpButton: "🏍️ MotoGP", tennisTitle: "🎾 Tennis – i quattro tornei del Grande Slam", tennisIntro: "I quattro grandi appuntamenti del tennis mondiale.", motogpTitle: "🏍️ Campionato del mondo MotoGP", motogpIntro: "Scopri i Gran Premi della stagione e organizza il tuo viaggio.", eventPlanTrip: "Organizza il viaggio", tennisButton: "🎾 Grand Slams", motogpButton: "🏍️ MotoGP", tennisTitle: "🎾 Tennis – the four Grand Slams", tennisIntro: "The four biggest events in world tennis.", motogpTitle: "🏍️ MotoGP World Championship", motogpIntro: "Explore the season’s Grands Prix and plan your trip.", eventPlanTrip: "Plan my trip",
 footballTitle: "⚽ European Football",
 footballIntro: "Discover upcoming matches and plan your trip to experience football live.",
 searchTeam: "Search for a team",
@@ -826,7 +840,7 @@ heroF1: "🏎️ Descubrir la Fórmula 1",
 heroNote: "Convierte los grandes eventos deportivos en tus próximos destinos.",
 badge: "VIAJE • DEPORTE • EMOCIÓN",
 footballButton: "⚽ Fútbol",
-f1Button: "🏎️ Fórmula 1",
+f1Button: "🏎️ Fórmula 1", tennisButton: "🎾 Grand Slams", motogpButton: "🏍️ MotoGP", tennisTitle: "🎾 Tenis – los cuatro Grand Slam", tennisIntro: "Las cuatro grandes citas del tenis mundial.", motogpTitle: "🏍️ Campeonato del mundo de MotoGP", motogpIntro: "Descubre los Grandes Premios de la temporada y organiza tu viaje.", eventPlanTrip: "Preparar mi viaje",
 footballTitle: "⚽ Fútbol europeo",
 footballIntro: "Descubre los próximos partidos y prepara tu viaje para vivir el fútbol en directo.",
 searchTeam: "Buscar un equipo",
@@ -944,7 +958,8 @@ FL1: "Ligue 1",
 PL: "Premier League",
 PD: "Liga",
 SA: "Serie A",
-BL1: "Bundesliga"
+BL1: "Bundesliga",
+CL: "Ligue des champions"
 };
 const languageLocales = {
 fr: "fr-FR",
@@ -975,6 +990,7 @@ element.placeholder = t(key);
 });
 displayFootball();
 displayF1();
+displayOtherEvents();
 }
 document.getElementById("language").addEventListener("change", event => {
 changeLanguage(event.target.value);
@@ -985,23 +1001,15 @@ changeLanguage(event.target.value);
 // =====================================
 function openSport(sport) {
 showSport(sport);
-const target = document.getElementById(sport === "f1" ? "f1" : "football");
+const target = document.getElementById(sport);
 if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
 }
-
 function showSport(sport) {
-document.getElementById("football").classList.toggle(
-"hidden", sport !== "football"
-);
-document.getElementById("f1").classList.toggle(
-"hidden", sport !== "f1"
-);
-document.getElementById("footballButton").classList.toggle(
-"active", sport === "football"
-);
-document.getElementById("f1Button").classList.toggle(
-"active", sport === "f1"
-);
+["football","f1","tennis","motogp"].forEach(name => {
+document.getElementById(name).classList.toggle("hidden", sport !== name);
+const button=document.getElementById(name+"Button");
+if(button) button.classList.toggle("active",sport===name);
+});
 }
 
 // =====================================
@@ -1392,6 +1400,62 @@ container.textContent = t("noRaces");
 }
 }
 
+// Calendriers 2027 des quatre tournois du Grand Chelem et du MotoGP.
+const grandSlamEvents=[
+{name:"Australian Open",start:"2027-01-11",end:"2027-01-31",city:"Melbourne",country:"Australie",venue:"Melbourne Park",query:"Australian Open 2027 official tickets"},
+{name:"Roland-Garros",start:"2027-05-17",end:"2027-06-06",city:"Paris",country:"France",venue:"Stade Roland-Garros",query:"Roland Garros 2027 official tickets"},
+{name:"Wimbledon",start:"2027-06-28",end:"2027-07-11",city:"Londres",country:"Royaume-Uni",venue:"All England Lawn Tennis Club",query:"Wimbledon 2027 official tickets"},
+{name:"US Open",start:"2027-08-22",end:"2027-09-12",city:"New York",country:"États-Unis",venue:"USTA Billie Jean King National Tennis Center",query:"US Open 2027 official tickets"}
+];
+const motoGpEvents=[
+["Grand Prix de Thaïlande","2027-03-07","Buriram","Thaïlande","Chang International Circuit"],
+["Grand Prix du Qatar","2027-03-14","Lusail","Qatar","Lusail International Circuit"],
+["Grand Prix du Brésil","2027-04-04","Goiânia","Brésil","Autódromo Internacional de Goiânia"],
+["Grand Prix d’Argentine","2027-04-11","Buenos Aires","Argentine","Autódromo Oscar y Juan Gálvez"],
+["Grand Prix des Amériques","2027-04-25","Austin","États-Unis","Circuit of the Americas"],
+["Grand Prix d’Espagne","2027-05-09","Jerez","Espagne","Circuito de Jerez"],
+["Grand Prix de France","2027-05-16","Le Mans","France","Circuit Bugatti"],
+["Grand Prix d’Italie","2027-05-30","Mugello","Italie","Autodromo Internazionale del Mugello"],
+["Grand Prix de Catalogne","2027-06-13","Barcelone","Espagne","Circuit de Barcelona-Catalunya"],
+["Grand Prix des Pays-Bas","2027-06-27","Assen","Pays-Bas","TT Circuit Assen"],
+["Grand Prix d’Allemagne","2027-07-11","Hohenstein-Ernstthal","Allemagne","Sachsenring"],
+["Grand Prix de Tchéquie","2027-07-18","Brno","Tchéquie","Automotodrom Brno"],
+["Grand Prix de Grande-Bretagne","2027-08-15","Silverstone","Royaume-Uni","Silverstone Circuit"],
+["Grand Prix d’Autriche","2027-08-29","Spielberg","Autriche","Red Bull Ring"],
+["Grand Prix de Saint-Marin","2027-09-12","Misano","Italie","Misano World Circuit"],
+["Grand Prix d’Aragon","2027-09-19","Alcañiz","Espagne","MotorLand Aragón"],
+["Grand Prix du Portugal","2027-10-03","Portimão","Portugal","Autódromo Internacional do Algarve"],
+["Grand Prix du Japon","2027-10-17","Motegi","Japon","Mobility Resort Motegi"],
+["Grand Prix de Malaisie","2027-10-24","Sepang","Malaisie","Sepang International Circuit"],
+["Grand Prix d’Indonésie","2027-10-31","Mandalika","Indonésie","Pertamina Mandalika Circuit"],
+["Grand Prix d’Australie","2027-11-14","Adélaïde","Australie","Adelaide Street Circuit"],
+["Grand Prix de Valence","2027-11-28","Valence","Espagne","Circuit Ricardo Tormo"]
+].map((e,i)=>({name:e[0],start:e[1],city:e[2],country:e[3],venue:e[4],round:i+1}));
+function formatEventRange(start,end){
+const opts={day:"numeric",month:"long",year:"numeric",timeZone:"UTC"};
+const a=new Date(start+"T12:00:00Z").toLocaleDateString(languageLocales[currentLanguage],opts);
+const b=new Date(end+"T12:00:00Z").toLocaleDateString(languageLocales[currentLanguage],opts);
+return start===end?a:a+" – "+b;
+}
+function displayOtherEvents(){
+const tennis=document.getElementById("tennisEvents"),moto=document.getElementById("motogpEvents");
+if(!tennis||!moto)return;
+tennis.replaceChildren();moto.replaceChildren();
+grandSlamEvents.filter(e=>new Date(e.end+"T23:59:59Z")>=new Date()).forEach(e=>{
+createCard(tennis,e.name,formatEventRange(e.start,e.end)+" • "+e.venue+" • "+e.city+", "+e.country,"https://www.atptour.com/en/tournaments",t("eventPlanTrip"));
+const c=tennis.lastElementChild;c.dataset.destination=[e.venue,e.city,e.country].join(", ");c.dataset.date=e.start;c.dataset.ticketQuery=e.query;addVenuePhoto(c,e.venue,"🎾");
+});
+const upcoming=motoGpEvents.filter(e=>new Date(e.start+"T23:59:59Z")>=new Date());
+upcoming.forEach(e=>{
+createCard(moto,e.name,formatEventRange(e.start,e.start)+" • "+e.venue+" • "+e.city+", "+e.country,"https://www.motogp.com/en/calendar",t("eventPlanTrip"));
+const c=moto.lastElementChild;c.dataset.destination=[e.venue,e.city,e.country].join(", ");c.dataset.date=e.start;c.dataset.ticketQuery="MotoGP official tickets "+e.name+" 2027";addVenuePhoto(c,e.venue,"🏍️");
+});
+document.getElementById("tennisStatus").textContent=tennis.children.length+" "+(currentLanguage==="fr"?"tournois à venir":currentLanguage==="es"?"torneos próximos":currentLanguage==="it"?"tornei in programma":"upcoming tournaments");
+document.getElementById("motogpStatus").textContent=upcoming.length+" "+(currentLanguage==="fr"?"Grands Prix à venir":currentLanguage==="es"?"Grandes Premios próximos":currentLanguage==="it"?"Gran Premi in programma":"upcoming Grands Prix");
+if(!tennis.children.length)tennis.textContent=currentLanguage==="fr"?"Aucun tournoi à venir.":"No upcoming tournaments.";
+if(!upcoming.length)moto.textContent=currentLanguage==="fr"?"Aucun Grand Prix à venir.":"No upcoming Grands Prix.";
+}
+
 // =====================================
 // FILTRES ET RECHERCHES
 // =====================================
@@ -1409,6 +1473,7 @@ document.getElementById("f1search")
 // =====================================
 loadFootball();
 loadF1();
+displayOtherEvents();
 </script>
 </body>
 </html>

@@ -434,6 +434,37 @@ input:focus,select:focus {
 .card p { color:#75808a;line-height:1.65;font-size:14px;flex:1; }
 .card a { display:inline-block;text-decoration:none;color:#9b7842;font-weight:800;margin-top:12px;font-size:13px; }
 .card a:hover { color:var(--navy);text-decoration:underline; }
+.card { cursor:pointer; }
+.card:focus-visible { outline:3px solid #c7a66a;outline-offset:3px; }
+.booking-overlay {
+position:fixed;inset:0;z-index:1000;display:none;align-items:center;
+justify-content:center;padding:18px;background:rgba(3,12,20,.78);
+backdrop-filter:blur(7px);
+}
+.booking-overlay.is-open { display:flex; }
+.booking-panel {
+position:relative;width:min(100%,560px);max-height:90vh;overflow:auto;
+padding:28px;border-radius:22px;background:#fffdf8;color:#142536;
+box-shadow:0 24px 80px rgba(0,0,0,.35);
+}
+.booking-panel h2 { margin:0 42px 8px 0;color:#10283d;font-family:Georgia,serif; }
+.booking-panel p { color:#6f7a83;line-height:1.6;margin:0 0 20px; }
+.booking-close {
+position:absolute;right:18px;top:16px;border:0;border-radius:50%;
+width:38px;height:38px;background:#f0ece3;color:#142536;font-size:23px;
+}
+.booking-links { display:grid;gap:12px; }
+.booking-link {
+display:flex;align-items:center;gap:14px;padding:16px;border-radius:14px;
+border:1px solid #e8dfce;background:#fff;color:#152a3b;text-decoration:none;
+font-weight:800;transition:transform .18s,border-color .18s;
+}
+.booking-link:hover { transform:translateY(-2px);border-color:#c7a66a; }
+.booking-link .booking-icon { font-size:25px; }
+.booking-link small { display:block;margin-top:3px;color:#78838b;font-size:12px;font-weight:500; }
+.booking-disclaimer { display:block;margin-top:16px;color:#879099;font-size:11px;line-height:1.5; }
+@media(max-width:600px) { .booking-panel { padding:23px 18px;border-radius:18px; } }
+
 .hidden { display:none!important; }
 .travel-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:24px; }
 .travel-link {
@@ -624,6 +655,15 @@ target="_blank" rel="noopener">
 Le sport vous fait voyager. TravelSport vous accompagne.
 </span>
 </footer>
+<div id="bookingOverlay" class="booking-overlay" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+<div class="booking-panel">
+<button class="booking-close" type="button" aria-label="Fermer" onclick="closeBookingPanel()">×</button>
+<h2 id="bookingTitle"></h2>
+<p id="bookingSubtitle"></p>
+<div id="bookingLinks" class="booking-links"></div>
+<small class="booking-disclaimer" id="bookingDisclaimer"></small>
+</div>
+</div>
 
 <script>
 // =====================================
@@ -665,7 +705,16 @@ racesAvailable: "Grands Prix disponibles",
 noMatches: "Aucun match pour ces filtres.",
 noRaces: "Aucun Grand Prix disponible.",
 tickets: "🎟️ Rechercher les billets",
-f1Tickets: "🎟️ Calendrier et billetterie F1"
+f1Tickets: "🎟️ Calendrier et billetterie F1",
+bookingTitle: "Organisez votre déplacement",
+bookingTickets: "Billets",
+bookingTransport: "Transport",
+bookingStay: "Hébergement",
+bookingTicketsHint: "Rechercher la billetterie de cet événement",
+bookingTransportHint: "Comparer les options pour rejoindre la destination",
+bookingStayHint: "Trouver un hébergement à proximité",
+bookingDisclaimer: "Les réservations et paiements sont effectués sur les sites des partenaires. Vérifiez les dates, disponibilités et conditions avant de payer.",
+bookingOpen: "Organiser mon voyage"
 },
 en: {
 tagline: "Sport is your next journey",
@@ -702,7 +751,16 @@ racesAvailable: "Grands Prix available",
 noMatches: "No matches found for these filters.",
 noRaces: "No Grands Prix available.",
 tickets: "🎟️ Search for tickets",
-f1Tickets: "🎟️ F1 calendar and tickets"
+f1Tickets: "🎟️ F1 calendar and tickets",
+bookingTitle: "Plan your trip",
+bookingTickets: "Tickets",
+bookingTransport: "Transport",
+bookingStay: "Accommodation",
+bookingTicketsHint: "Find ticket options for this event",
+bookingTransportHint: "Compare ways to reach the destination",
+bookingStayHint: "Find accommodation nearby",
+bookingDisclaimer: "Bookings and payments take place on partner websites. Check dates, availability and terms before paying.",
+bookingOpen: "Plan my trip"
 },
 es: {
 tagline: "El deporte, tu próximo viaje",
@@ -739,7 +797,16 @@ racesAvailable: "Grandes Premios disponibles",
 noMatches: "No hay partidos con estos filtros.",
 noRaces: "No hay Grandes Premios disponibles.",
 tickets: "🎟️ Buscar entradas",
-f1Tickets: "🎟️ Calendario y entradas F1"
+f1Tickets: "🎟️ Calendario y entradas F1",
+bookingTitle: "Organiza tu viaje",
+bookingTickets: "Entradas",
+bookingTransport: "Transporte",
+bookingStay: "Alojamiento",
+bookingTicketsHint: "Buscar entradas para este evento",
+bookingTransportHint: "Comparar opciones para llegar al destino",
+bookingStayHint: "Encontrar alojamiento cerca",
+bookingDisclaimer: "Las reservas y los pagos se realizan en las webs de los colaboradores. Comprueba fechas, disponibilidad y condiciones antes de pagar.",
+bookingOpen: "Organizar mi viaje"
 },
 it: {
 tagline: "Lo sport, il tuo prossimo viaggio",
@@ -776,7 +843,16 @@ racesAvailable: "Gran Premi disponibili",
 noMatches: "Nessuna partita trovata con questi filtri.",
 noRaces: "Nessun Gran Premio disponibile.",
 tickets: "🎟️ Cerca i biglietti",
-f1Tickets: "🎟️ Calendario e biglietti F1"
+f1Tickets: "🎟️ Calendario e biglietti F1",
+bookingTitle: "Organizza il tuo viaggio",
+bookingTickets: "Biglietti",
+bookingTransport: "Trasporto",
+bookingStay: "Alloggio",
+bookingTicketsHint: "Cerca i biglietti per questo evento",
+bookingTransportHint: "Confronta le opzioni per raggiungere la destinazione",
+bookingStayHint: "Trova un alloggio nelle vicinanze",
+bookingDisclaimer: "Le prenotazioni e i pagamenti avvengono sui siti dei partner. Controlla date, disponibilità e condizioni prima di pagare.",
+bookingOpen: "Organizza il mio viaggio"
 }
 };
 
@@ -854,6 +930,62 @@ document.getElementById("f1Button").classList.toggle(
 // =====================================
 // CARTES
 // =====================================
+function openBookingPanel(eventTitle, destination, eventDate, ticketQuery) {
+const overlay = document.getElementById("bookingOverlay");
+const title = document.getElementById("bookingTitle");
+const subtitle = document.getElementById("bookingSubtitle");
+const links = document.getElementById("bookingLinks");
+const disclaimer = document.getElementById("bookingDisclaimer");
+const place = destination || "";
+const date = eventDate ? new Date(eventDate) : null;
+const dateText = date && !Number.isNaN(date.getTime())
+? date.toISOString().slice(0,10) : "";
+const makeLink = (icon, label, hint, url) => {
+const a = document.createElement("a");
+a.className = "booking-link";
+a.href = url;
+a.target = "_blank";
+a.rel = "noopener noreferrer";
+const symbol = document.createElement("span");
+symbol.className = "booking-icon";
+symbol.textContent = icon;
+const textWrap = document.createElement("span");
+textWrap.append(document.createTextNode(label));
+const small = document.createElement("small");
+small.textContent = hint;
+textWrap.appendChild(small);
+a.append(symbol, textWrap);
+return a;
+};
+title.textContent = t("bookingTitle");
+subtitle.textContent = eventTitle + (place ? " • " + place : "") + (dateText ? " • " + dateText : "");
+links.replaceChildren();
+const ticketUrl = "https://www.google.com/search?q=" + encodeURIComponent(ticketQuery || ("billetterie officielle " + eventTitle));
+const transportQuery = "transport pour " + place + (dateText ? " le " + dateText : "");
+const transportUrl = "https://www.google.com/search?q=" + encodeURIComponent(transportQuery);
+const hotelUrl = "https://www.booking.com/searchresults.html?ss=" + encodeURIComponent(place || eventTitle) + (dateText ? "&checkin=" + dateText : "");
+links.append(
+makeLink("🎟️", t("bookingTickets"), t("bookingTicketsHint"), ticketUrl),
+makeLink("🚆", t("bookingTransport"), t("bookingTransportHint"), transportUrl),
+makeLink("🏨", t("bookingStay"), t("bookingStayHint"), hotelUrl)
+);
+disclaimer.textContent = t("bookingDisclaimer");
+overlay.classList.add("is-open");
+document.body.style.overflow = "hidden";
+document.querySelector(".booking-close").focus();
+}
+function closeBookingPanel() {
+const overlay = document.getElementById("bookingOverlay");
+if (overlay) overlay.classList.remove("is-open");
+document.body.style.overflow = "";
+}
+document.getElementById("bookingOverlay").addEventListener("click", event => {
+if (event.target.id === "bookingOverlay") closeBookingPanel();
+});
+document.addEventListener("keydown", event => {
+if (event.key === "Escape") closeBookingPanel();
+});
+
 function createCard(container, title, details, link, label) {
 const card = document.createElement("article");
 card.className = "card";
@@ -861,12 +993,20 @@ const heading = document.createElement("h3");
 heading.textContent = title;
 const description = document.createElement("p");
 description.textContent = details;
-const anchor = document.createElement("a");
-anchor.href = link;
-anchor.target = "_blank";
-anchor.rel = "noopener noreferrer";
-anchor.textContent = label;
-card.append(heading, description, anchor);
+const action = document.createElement("span");
+action.className = "card-action";
+action.textContent = label;
+card.append(heading, description, action);
+card.tabIndex = 0;
+card.setAttribute("role", "button");
+card.setAttribute("aria-label", t("bookingOpen") + " : " + title);
+card.addEventListener("click", () => openBookingPanel(title, card.dataset.destination || "", card.dataset.date || "", card.dataset.ticketQuery || ""));
+card.addEventListener("keydown", event => {
+if (event.key === "Enter" || event.key === " ") {
+event.preventDefault();
+openBookingPanel(title, card.dataset.destination || "", card.dataset.date || "", card.dataset.ticketQuery || "");
+}
+});
 container.appendChild(card);
 }
 
@@ -982,6 +1122,9 @@ match.home + " " + match.away
 t("tickets")
 );
 const card = container.lastElementChild;
+card.dataset.destination = match.city || match.venue || match.stadium || match.home || "";
+card.dataset.date = match.utcDate || "";
+card.dataset.ticketQuery = "billetterie officielle " + (match.home || "") + " " + (match.away || "");
 addVenuePhoto(
 card,
 match.venue || match.stadium || ((match.home || "") + " stadium"),
@@ -1046,6 +1189,9 @@ formatDate(race.utcDate),
 t("f1Tickets")
 );
 const card = container.lastElementChild;
+card.dataset.destination = race.city || race.country || race.circuit || "";
+card.dataset.date = race.utcDate || "";
+card.dataset.ticketQuery = "official tickets " + (race.name || "") + " " + (race.country || "");
 addVenuePhoto(
 card,
 race.circuit || race.name || "",

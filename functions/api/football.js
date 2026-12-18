@@ -3,16 +3,17 @@
 const competitions = ["2015", "2021", "2014", "2019", "2002", "2001"];
 const codesById = { "2015": "FL1", "2021": "PL", "2014": "PD", "2019": "SA", "2002": "BL1", "2001": "CL" };
 
-function normalizeMatch(match) {
+function normalizeMatch(match, teamVenues = {}) {
   const competition = match.competition?.code || match.competition || codesById[String(match.competition?.id)] || "";
   const home = match.home || match.homeTeam?.name || "Équipe à confirmer";
   const away = match.away || match.awayTeam?.name || "Équipe à confirmer";
+  const homeTeamId = String(match.homeTeam?.id || "");
   return {
     competition,
     home,
     away,
     utcDate: match.utcDate || "",
-    venue: match.venue || match.stadium || "",
+    venue: match.venue || match.stadium || teamVenues[homeTeamId] || "",
     city: match.city || "",
     country: match.country || match.area?.name || ""
   };
@@ -24,6 +25,29 @@ export async function onRequest(context) {
 
   const now = Date.now();
   const legacyKey = "football_calendar_venues_v3";
+
+  // Les matchs ne contiennent pas toujours le stade : on complète avec
+  // le stade officiel de l'équipe qui reçoit, mis en cache pendant 24 h.
+  let teamVenues = {};
+  try {
+    const savedTeams = await kv.get("football_team_venues_v1", "json");
+    if (savedTeams && savedTeams.updatedAt && now - savedTeams.updatedAt < 24 * 60 * 60 * 1000) {
+      teamVenues = savedTeams.venues || {};
+    } else if (context.env.FOOTBALL_DATA_TOKEN) {
+      const teamsResponse = await fetch("https://api.football-data.org/v4/teams?limit=500", {
+        headers: { "X-Auth-Token": context.env.FOOTBALL_DATA_TOKEN }
+      });
+      if (teamsResponse.ok) {
+        const teamsData = await teamsResponse.json();
+        for (const team of teamsData.teams || []) {
+          if (team.id && team.venue) teamVenues[String(team.id)] = team.venue;
+        }
+        await kv.put("football_team_venues_v1", JSON.stringify({ updatedAt: now, venues: teamVenues }), { expirationTtl: 30 * 24 * 60 * 60 });
+      }
+    }
+  } catch (error) {
+    console.error("Récupération des stades des équipes :", error);
+  }
   let saved = null;
   try { saved = await kv.get(legacyKey, "json"); } catch (error) {
     console.error("Lecture du calendrier football :", error);
@@ -58,7 +82,7 @@ export async function onRequest(context) {
     for (const chunk of chunks) {
       const part = await kv.get(chunk.key, "json");
       if (part && Array.isArray(part.matches) && now - part.updatedAt < 10 * 24 * 60 * 60 * 1000) {
-        for (const match of part.matches) { const item = normalizeMatch(match); if (item.utcDate) matchesById.set(String(match.id || [item.utcDate, item.home, item.away].join("|")), item); }
+        for (const match of part.matches) { const item = normalizeMatch(match, teamVenues); if (item.utcDate) matchesById.set(String(match.id || [item.utcDate, item.home, item.away].join("|")), item); }
       } else if (!missingChunk) {
         missingChunk = chunk;
       }
@@ -97,7 +121,7 @@ export async function onRequest(context) {
         const rawMatches = data.matches || [];
         await kv.put(missingChunk.key, JSON.stringify({ updatedAt: now, matches: rawMatches }), { expirationTtl: 12 * 24 * 60 * 60 });
         for (const match of rawMatches) {
-          const item = normalizeMatch(match);
+          const item = normalizeMatch(match, teamVenues);
           if (item.utcDate) matchesById.set(String(match.id || [item.utcDate, item.home, item.away].join("|")), item);
         }
       }

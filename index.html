@@ -1293,15 +1293,21 @@ fallback.textContent=fallbackEmoji;
 fallback.setAttribute("aria-label","Photo du lieu indisponible");
 card.prepend(fallback);
 if(!venue)return;
-const subject=kind==="circuit"?"race circuit motorsport":"sports stadium tennis arena";
-const search=[venue,city,country,subject].filter(Boolean).join(" ");
+const subject=kind==="circuit"?"circuit motorsport":"stadium arena tennis";
+const searches=[
+[venue,city,country].filter(Boolean).join(" "),
+[venue,subject].filter(Boolean).join(" ")
+];
+const loadImageResults=async()=>{
+for(const search of searches){
+try{
 const params=new URLSearchParams({
-action:"query",generator:"search",gsrsearch:search,gsrnamespace:"6",gsrlimit:"8",
+action:"query",generator:"search",gsrsearch:search,gsrnamespace:"6",gsrlimit:"10",
 prop:"imageinfo",iiprop:"url|extmetadata",iiurlwidth:"1000",format:"json",origin:"*"
 });
-fetch("https://commons.wikimedia.org/w/api.php?"+params.toString())
-.then(response=>{if(!response.ok)throw new Error("Commons API");return response.json();})
-.then(data=>{
+const response=await fetch("https://commons.wikimedia.org/w/api.php?"+params.toString());
+if(!response.ok)continue;
+const data=await response.json();
 const pages=data&&data.query&&data.query.pages?Object.values(data.query.pages):[];
 const ranked=pages.map(page=>{
 const info=page.imageinfo&&page.imageinfo[0];
@@ -1317,15 +1323,13 @@ if(/stadium|stadion|arena|court|circuit|track|grandstand|tennis centre|tennis ce
 if(/logo|map|flag|poster|ticket|diagram|plan|badge/i.test(lower))score-=8;
 return {info,title,score};
 }).filter(Boolean).sort((a,b)=>b.score-a.score);
-const chosen=ranked[0];
-if(!chosen||chosen.score<2)return;
+if(!ranked.length)continue;
+for(const chosen of ranked){
 const image=document.createElement("img");
 image.className="event-photo";
 image.alt="Photo du lieu "+venue+(city?", "+city:"");
 image.loading="lazy";
 image.decoding="async";
-image.src=chosen.info.thumburl;
-image.onerror=()=>image.remove();
 const meta=chosen.info.extmetadata||{};
 const artist=meta.Artist&&meta.Artist.value?meta.Artist.value.replace(/<[^>]*>/g,"").trim():"";
 const license=meta.LicenseShortName&&meta.LicenseShortName.value?meta.LicenseShortName.value.trim():"";
@@ -1336,9 +1340,15 @@ credit.target="_blank";
 credit.rel="noopener noreferrer";
 credit.textContent=[artist,license,"Wikimedia Commons"].filter(Boolean).join(" · ");
 credit.addEventListener("click",event=>event.stopPropagation());
-image.addEventListener("load",()=>{fallback.replaceWith(image);image.after(credit);});
-})
-.catch(()=>{});
+image.onload=()=>{if(fallback.isConnected){fallback.replaceWith(image);image.after(credit);}};
+image.onerror=()=>image.remove();
+image.src=chosen.info.thumburl;
+return;
+}
+}catch(error){continue;}
+}
+};
+loadImageResults();
 }
 
 // =====================================

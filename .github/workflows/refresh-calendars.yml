@@ -1,0 +1,50 @@
+name: Actualisation des calendriers TravelSport
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh-calendars:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier la cadence de 10 jours
+        id: cadence
+        shell: bash
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          day_number=$(( $(date -u +%s) / 86400 ))
+          if (( day_number % 10 == 0 )); then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Pas de mise à jour prévue aujourd'hui."
+          fi
+
+      - name: Actualiser le calendrier football
+        if: steps.cadence.outputs.run == 'true'
+        shell: bash
+        run: |
+          curl --fail-with-body --silent --show-error --retry 2 --retry-delay 15 --max-time 60 \
+            "https://travelsport-v10.pages.dev/api/football" \
+            -o /tmp/football.json
+          jq -e '.matches | type == "array"' /tmp/football.json > /dev/null
+          echo "Calendrier football actualisé."
+
+      - name: Actualiser le calendrier Formule 1
+        if: steps.cadence.outputs.run == 'true'
+        shell: bash
+        run: |
+          curl --fail-with-body --silent --show-error --retry 2 --retry-delay 15 --max-time 60 \
+            "https://travelsport-v10.pages.dev/api/f1" \
+            -o /tmp/f1.json
+          jq -e '.races | type == "array"' /tmp/f1.json > /dev/null
+          echo "Calendrier Formule 1 actualisé."

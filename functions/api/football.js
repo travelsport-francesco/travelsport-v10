@@ -10,7 +10,7 @@ export async function onRequest(context) {
   }
 
   const cache = caches.default;
-  const cacheKey = new Request(new URL("/__travelsport_cache/football-v4", context.request.url).toString());
+  const cacheKey = new Request(new URL("/__travelsport_cache/football-v5", context.request.url).toString());
   try {
     const cached = await cache.match(cacheKey);
     if (cached) return cached;
@@ -20,7 +20,7 @@ export async function onRequest(context) {
     const today = new Date();
     const dateFrom = today.toISOString().slice(0, 10);
     const future = new Date(today);
-    future.setUTCDate(future.getUTCDate() + 365);
+    future.setUTCDate(future.getUTCDate() + 9);
     const dateTo = future.toISOString().slice(0, 10);
     const url = "https://api.football-data.org/v4/matches?competitions=" +
       encodeURIComponent(competitions.join(",")) + "&status=SCHEDULED&dateFrom=" +

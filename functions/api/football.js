@@ -41,12 +41,41 @@ export async function onRequest(context) {
     }
 
     const data = await response.json();
+
+    // Les fiches équipes contiennent le stade habituel (venue).
+    // Cette liste est mise en cache 24 h pour limiter les appels API.
+    let teamVenues = {};
+    try {
+      const teamsCacheKey = new Request(new URL("/__travelsport_cache/football-teams-v1", context.request.url).toString());
+      let teamsResponse = await cache.match(teamsCacheKey);
+      if (!teamsResponse) {
+        const teamsApiResponse = await fetch("https://api.football-data.org/v4/teams?limit=500", {
+          headers: { "X-Auth-Token": token }
+        });
+        if (teamsApiResponse.ok) {
+          const teamsPayload = await teamsApiResponse.text();
+          teamsResponse = new Response(teamsPayload, {
+            headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=86400" }
+          });
+          context.waitUntil(cache.put(teamsCacheKey, teamsResponse.clone()));
+        }
+      }
+      if (teamsResponse) {
+        const teamsData = await teamsResponse.json();
+        for (const team of teamsData.teams || []) {
+          if (team.id && team.venue) teamVenues[String(team.id)] = team.venue;
+        }
+      }
+    } catch (error) {
+      console.error("Récupération des stades des équipes :", error);
+    }
+
     const matches = (data.matches || []).filter(match => match.utcDate).map(match => ({
       competition: match.competition?.code || codesById[String(match.competition?.id)] || "",
       home: match.homeTeam?.name || "Équipe à confirmer",
       away: match.awayTeam?.name || "Équipe à confirmer",
       utcDate: match.utcDate,
-      venue: match.venue || "",
+      venue: match.venue || teamVenues[String(match.homeTeam?.id)] || "",
       city: "",
       country: match.area?.name || ""
     }));

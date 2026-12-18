@@ -1,7 +1,7 @@
 // TRAVELSPORT V10 - Formule 1 avec Cloudflare KV
 
 const CACHE_KEY = "f1_calendar";
-const UPDATE_INTERVAL = 24 * 60 * 60 * 1000;
+const UPDATE_INTERVAL = 10 * 24 * 60 * 60 * 1000;
 
 export async function onRequest(context) {
   const kv = context.env.F1_CACHE;

@@ -591,6 +591,23 @@ footer strong { color:#e4c995;letter-spacing:2px; }
 .card .event-photo-credit { display:block; margin:-7px 0 12px; color:#92713a; font-size:11px; font-weight:700; }
 @media (max-width:600px) { .grid { gap:16px; } .card { min-height:260px; padding:17px; } .card .event-photo,.card .event-photo-fallback { width:calc(100% + 34px); height:158px; margin:-17px -17px 14px; } .card h3 { font-size:18px; } }
 
+
+/* Accueil : quatre sports mis en avant avec les mêmes photos que les événements */
+.sport-picker { width:min(1120px,94%); margin:30px auto 0; }
+.sport-picker-title { margin:0 0 8px; color:#fffdf8; font-family:Georgia,"Times New Roman",serif; font-size:clamp(24px,3vw,34px); line-height:1.2; text-align:center; }
+.sport-picker-subtitle { margin:0 auto 22px; max-width:680px; color:rgba(255,253,248,.82); font-size:14px; line-height:1.6; text-align:center; }
+.sport-picker-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.sport-tile { position:relative; isolation:isolate; display:block; min-width:0; height:174px; padding:0; overflow:hidden; border:1px solid rgba(255,255,255,.28); border-radius:17px; background:#142c43; text-align:left; cursor:pointer; box-shadow:0 10px 24px rgba(0,0,0,.2); transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease; }
+.sport-tile img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .35s ease; }
+.sport-tile-shade { position:absolute; inset:0; z-index:1; background:linear-gradient(180deg,rgba(5,15,25,.03) 15%,rgba(5,15,25,.82) 100%); }
+.sport-tile-label { position:absolute; z-index:2; left:15px; right:40px; bottom:16px; color:#fff; font-size:16px; font-weight:850; letter-spacing:.2px; text-shadow:0 2px 8px rgba(0,0,0,.5); }
+.sport-tile-arrow { position:absolute; z-index:2; right:13px; bottom:13px; display:grid; place-items:center; width:29px; height:29px; border-radius:50%; color:#14283a; background:#e4c995; font-size:18px; font-weight:800; }
+.sport-tile:hover,.sport-tile:focus-visible { transform:translateY(-4px); border-color:#e4c995; box-shadow:0 16px 30px rgba(0,0,0,.28); outline:none; }
+.sport-tile:hover img { transform:scale(1.06); }
+.sport-tile:focus-visible { outline:3px solid #e4c995; outline-offset:3px; }
+@media(max-width:850px) { .sport-picker-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .sport-tile { height:165px; } }
+@media(max-width:480px) { .sport-picker { width:100%; margin-top:24px; } .sport-picker-grid { gap:10px; } .sport-tile { height:145px; border-radius:14px; } .sport-tile-label { left:11px; bottom:12px; font-size:14px; } .sport-tile-arrow { right:9px; bottom:9px; width:25px; height:25px; } }
+
 </style>
 </head>
 <body>
@@ -609,30 +626,31 @@ aria-label="Choisir la langue">
 <div class="header-badge" data-i18n="badge">
 VOYAGE • SPORT • ÉMOTION
 </div>
-<div class="hero-actions">
-<button class="hero-cta hero-cta-primary" type="button"
-onclick="openSport('football')" data-i18n="heroFootball">
-⚽ Explorer le football
+<div class="sport-picker">
+<h2 class="sport-picker-title" data-i18n="sportPickerTitle">Quel sport vous fait voyager ?</h2>
+<p class="sport-picker-subtitle" data-i18n="sportPickerSubtitle">Choisissez votre univers et découvrez les prochains grands événements.</p>
+<div class="sport-picker-grid">
+<button id="footballButton" class="sport-tile" type="button" onclick="openSport('football')">
+<img src="https://images.unsplash.com/photo-1782472003016-0a22e37bbf9e?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=80&amp;w=1200" alt="Stade de football illuminé et supporters" loading="eager">
+<span class="sport-tile-shade"></span><span class="sport-tile-label" data-i18n="footballButton">⚽ Football</span><span class="sport-tile-arrow">↗</span>
 </button>
-<button class="hero-cta hero-cta-secondary" type="button"
-onclick="openSport('f1')" data-i18n="heroF1">
-🏎️ Découvrir la Formule 1
+<button id="f1Button" class="sport-tile" type="button" onclick="openSport('f1')">
+<img src="https://images.unsplash.com/photo-1789123618308-505d22c025b6?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=80&amp;w=1200" alt="Formule 1 en course sur circuit" loading="eager">
+<span class="sport-tile-shade"></span><span class="sport-tile-label" data-i18n="f1Button">🏎️ Formule 1</span><span class="sport-tile-arrow">↗</span>
 </button>
+<button id="tennisButton" class="sport-tile" type="button" onclick="openSport('tennis')">
+<img src="https://images.unsplash.com/photo-1751275061697-0f3aede33696?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=80&amp;w=1200" alt="Court de tennis avec spectateurs" loading="eager">
+<span class="sport-tile-shade"></span><span class="sport-tile-label" data-i18n="tennisButton">🎾 Grand Chelem</span><span class="sport-tile-arrow">↗</span>
+</button>
+<button id="motogpButton" class="sport-tile" type="button" onclick="openSport('motogp')">
+<img src="https://images.unsplash.com/photo-1753563819686-4885d271bc68?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=80&amp;w=1200" alt="Motards en course sur circuit" loading="eager">
+<span class="sport-tile-shade"></span><span class="sport-tile-label" data-i18n="motogpButton">🏍️ MotoGP</span><span class="sport-tile-arrow">↗</span>
+</button>
+</div>
 </div>
 <p class="hero-note" data-i18n="heroNote">Les grands événements sportifs deviennent vos prochaines destinations.</p>
 </header>
-<nav>
-<button id="footballButton" class="active"
-onclick="showSport('football')" data-i18n="footballButton">
-⚽ Football
-</button>
-<button id="f1Button"
-onclick="showSport('f1')" data-i18n="f1Button">
-🏎️ Formule 1
-</button>
-<button id="tennisButton" onclick="showSport('tennis')" data-i18n="tennisButton">🎾 Grand Chelem</button>
-<button id="motogpButton" onclick="showSport('motogp')" data-i18n="motogpButton">🏍️ MotoGP</button>
-</nav>
+
 <section id="home-intro" class="home-intro">
   <div class="home-intro-inner">
     <div class="home-intro-heading">
@@ -817,6 +835,8 @@ homeEyebrow: "VOTRE PASSION, VOTRE DESTINATION", homeTitle: "Vivez le sport au c
       tagline: "Le sport, votre prochain voyage",
 heroFootball: "⚽ Explorer le football",
 heroF1: "🏎️ Découvrir la Formule 1",
+sportPickerTitle: "Quel sport vous fait voyager ?",
+sportPickerSubtitle: "Choisissez votre univers et découvrez les prochains grands événements.",
 heroNote: "Les grands événements sportifs deviennent vos prochaines destinations.",
 badge: "VOYAGE • SPORT • ÉMOTION",
 footballButton: "⚽ Football",
@@ -874,6 +894,8 @@ homeEyebrow: "YOUR PASSION, YOUR DESTINATION", homeTitle: "Experience sport at t
       tagline: "Sport is your next journey",
 heroFootball: "⚽ Explore football",
 heroF1: "🏎️ Discover Formula 1",
+sportPickerTitle: "Which sport inspires your next trip?",
+sportPickerSubtitle: "Choose your world and discover the next major events.",
 heroNote: "Turn major sporting events into your next destinations.",
 badge: "TRAVEL • SPORT • EMOTION",
 footballButton: "⚽ Football",
@@ -931,6 +953,8 @@ homeEyebrow: "TU PASIÓN, TU DESTINO", homeTitle: "Vive el deporte en el corazó
       tagline: "El deporte, tu próximo viaje",
 heroFootball: "⚽ Explorar el fútbol",
 heroF1: "🏎️ Descubrir la Fórmula 1",
+sportPickerTitle: "¿Qué deporte te hace viajar?",
+sportPickerSubtitle: "Elige tu mundo y descubre los próximos grandes eventos.",
 heroNote: "Convierte los grandes eventos deportivos en tus próximos destinos.",
 badge: "VIAJE • DEPORTE • EMOCIÓN",
 footballButton: "⚽ Fútbol",
@@ -988,6 +1012,8 @@ homeEyebrow: "LA TUA PASSIONE, LA TUA DESTINAZIONE", homeTitle: "Vivi lo sport n
       tagline: "Lo sport, il tuo prossimo viaggio",
 heroFootball: "⚽ Esplora il calcio",
 heroF1: "🏎️ Scopri la Formula 1",
+sportPickerTitle: "Quale sport ti fa viaggiare?",
+sportPickerSubtitle: "Scegli il tuo mondo e scopri i prossimi grandi eventi.",
 heroNote: "Trasforma i grandi eventi sportivi nelle tue prossime destinazioni.",
 badge: "VIAGGIO • SPORT • EMOZIONE",
 footballButton: "⚽ Calcio",
@@ -1305,12 +1331,12 @@ container.appendChild(card);
 // =====================================
 function addVenuePhoto(card, venue, fallbackEmoji, city="", country="", kind="football") {
 const imageFiles = {
-football: "/assets/football-manga.svg",
-f1: "/assets/f1-manga.svg",
-tennis: "/assets/tennis-manga.svg",
-motogp: "/assets/motogp-manga.svg",
-stadium: "/assets/football-manga.svg",
-circuit: "/assets/f1-manga.svg"
+football: "https://images.unsplash.com/photo-1782472003016-0a22e37bbf9e?auto=format&fit=crop&fm=jpg&q=80&w=1200",
+f1: "https://images.unsplash.com/photo-1789123618308-505d22c025b6?auto=format&fit=crop&fm=jpg&q=80&w=1200",
+tennis: "https://images.unsplash.com/photo-1751275061697-0f3aede33696?auto=format&fit=crop&fm=jpg&q=80&w=1200",
+motogp: "https://images.unsplash.com/photo-1753563819686-4885d271bc68?auto=format&fit=crop&fm=jpg&q=80&w=1200",
+stadium: "https://images.unsplash.com/photo-1782472003016-0a22e37bbf9e?auto=format&fit=crop&fm=jpg&q=80&w=1200",
+circuit: "https://images.unsplash.com/photo-1789123618308-505d22c025b6?auto=format&fit=crop&fm=jpg&q=80&w=1200"
 };
 const image = document.createElement("img");
 image.className = "event-photo";

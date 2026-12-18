@@ -713,6 +713,12 @@ bookingDepartureLabel: "Votre ville de départ",
 bookingDeparturePlaceholder: "Ex. : Lyon, Paris, Marseille",
 bookingTickets: "Billets",
 bookingTransport: "Transport",
+bookingTrain: "Train",
+bookingTrainHint: "Rechercher les trains depuis votre ville",
+bookingFlight: "Avion",
+bookingFlightHint: "Rechercher des vols vers la destination",
+bookingCar: "Voiture",
+bookingCarHint: "Calculer l’itinéraire en voiture",
 bookingStay: "Hébergement",
 bookingTicketsHint: "Rechercher la billetterie de cet événement",
 bookingTransportHint: "Comparer les options pour rejoindre la destination",
@@ -761,6 +767,12 @@ bookingDepartureLabel: "Your departure city",
 bookingDeparturePlaceholder: "E.g. London, Paris, Lyon",
 bookingTickets: "Tickets",
 bookingTransport: "Transport",
+bookingTrain: "Train",
+bookingTrainHint: "Search trains from your city",
+bookingFlight: "Flight",
+bookingFlightHint: "Search flights to the destination",
+bookingCar: "Car",
+bookingCarHint: "Get driving directions",
 bookingStay: "Accommodation",
 bookingTicketsHint: "Find ticket options for this event",
 bookingTransportHint: "Compare ways to reach the destination",
@@ -809,6 +821,12 @@ bookingDepartureLabel: "Tu ciudad de salida",
 bookingDeparturePlaceholder: "Ej.: Madrid, París, Lyon",
 bookingTickets: "Entradas",
 bookingTransport: "Transporte",
+bookingTrain: "Tren",
+bookingTrainHint: "Buscar trenes desde tu ciudad",
+bookingFlight: "Avión",
+bookingFlightHint: "Buscar vuelos al destino",
+bookingCar: "Coche",
+bookingCarHint: "Calcular la ruta en coche",
 bookingStay: "Alojamiento",
 bookingTicketsHint: "Buscar entradas para este evento",
 bookingTransportHint: "Comparar opciones para llegar al destino",
@@ -857,6 +875,12 @@ bookingDepartureLabel: "La tua città di partenza",
 bookingDeparturePlaceholder: "Es.: Roma, Milano, Parigi",
 bookingTickets: "Biglietti",
 bookingTransport: "Trasporto",
+bookingTrain: "Treno",
+bookingTrainHint: "Cerca treni dalla tua città",
+bookingFlight: "Aereo",
+bookingFlightHint: "Cerca voli verso la destinazione",
+bookingCar: "Auto",
+bookingCarHint: "Calcola il percorso in auto",
 bookingStay: "Alloggio",
 bookingTicketsHint: "Cerca i biglietti per questo evento",
 bookingTransportHint: "Confronta le opzioni per raggiungere la destinazione",
@@ -976,21 +1000,37 @@ title.textContent = t("bookingTitle");
 subtitle.textContent = eventTitle + (place ? " • " + place : "") + (dateText ? " • " + dateText : "");
 links.replaceChildren();
 const ticketUrl = "https://www.google.com/search?q=" + encodeURIComponent(ticketQuery || ("billetterie officielle " + eventTitle));
-const buildTransportUrl = () => {
-const departure = departureInput.value.trim();
-const query = departure ? "transport de " + departure + " vers " + place + (dateText ? " le " + dateText : "") : "transport pour " + place + (dateText ? " le " + dateText : "");
-return "https://www.google.com/search?q=" + encodeURIComponent(query);
+const routeDetails = () => ({ departure: departureInput.value.trim(), destination: place, date: dateText });
+const buildTrainUrl = () => {
+const route = routeDetails();
+const query = "train de " + (route.departure ? route.departure + " " : "") + "vers " + route.destination + (route.date ? " le " + route.date : "");
+return "https://www.google.com/search?q=" + encodeURIComponent(query + " horaires billets");
+};
+const buildFlightUrl = () => {
+const route = routeDetails();
+const query = "vols de " + (route.departure ? route.departure + " " : "") + "vers " + route.destination + (route.date ? " le " + route.date : "");
+return "https://www.google.com/travel/flights?q=" + encodeURIComponent(query);
+};
+const buildCarUrl = () => {
+const route = routeDetails();
+const params = new URLSearchParams({ api: "1", destination: route.destination, travelmode: "driving" });
+if (route.departure) params.set("origin", route.departure);
+return "https://www.google.com/maps/dir/?" + params.toString();
 };
 const hotelUrl = "https://www.booking.com/searchresults.html?ss=" + encodeURIComponent(place || eventTitle) + (dateText ? "&checkin=" + dateText : "");
 links.append(
 makeLink("🎟️", t("bookingTickets"), t("bookingTicketsHint"), ticketUrl),
-makeLink("🚆", t("bookingTransport"), t("bookingTransportHint"), buildTransportUrl()),
+makeLink("🚆", t("bookingTrain"), t("bookingTrainHint"), buildTrainUrl()),
+makeLink("✈️", t("bookingFlight"), t("bookingFlightHint"), buildFlightUrl()),
+makeLink("🚗", t("bookingCar"), t("bookingCarHint"), buildCarUrl()),
 makeLink("🏨", t("bookingStay"), t("bookingStayHint"), hotelUrl)
 );
-const transportLink = links.children[1];
+const transportLinks = [links.children[1], links.children[2], links.children[3]];
 departureInput.oninput = () => {
 try { localStorage.setItem("travelsportDepartureCity", departureInput.value.trim()); } catch (error) {}
-transportLink.href = buildTransportUrl();
+transportLinks[0].href = buildTrainUrl();
+transportLinks[1].href = buildFlightUrl();
+transportLinks[2].href = buildCarUrl();
 };
 disclaimer.textContent = t("bookingDisclaimer");
 overlay.classList.add("is-open");

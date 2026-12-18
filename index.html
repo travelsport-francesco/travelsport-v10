@@ -1536,35 +1536,35 @@ container.textContent = t("noRaces");
 
 // Calendriers 2027 des quatre tournois du Grand Chelem et du MotoGP.
 const grandSlamEvents=[
-{name:"Australian Open",start:"2027-01-11",end:"2027-01-31",city:"Melbourne",country:"Australie",venue:"Melbourne Park",query:"Australian Open 2027 official tickets"},
+{name:"Australian Open",start:"2027-01-10",end:"2027-01-31",city:"Melbourne",country:"Australie",venue:"Melbourne Park",query:"Australian Open 2027 official tickets"},
 {name:"Roland-Garros",start:"2027-05-17",end:"2027-06-06",city:"Paris",country:"France",venue:"Stade Roland-Garros",query:"Roland Garros 2027 official tickets"},
 {name:"Wimbledon",start:"2027-06-28",end:"2027-07-11",city:"Londres",country:"Royaume-Uni",venue:"All England Lawn Tennis Club",query:"Wimbledon 2027 official tickets"},
 {name:"US Open",start:"2027-08-22",end:"2027-09-12",city:"New York",country:"États-Unis",venue:"USTA Billie Jean King National Tennis Center",query:"US Open 2027 official tickets"}
 ];
 const motoGpEvents=[
-["Grand Prix de Thaïlande","2027-03-07","Buriram","Thaïlande","Chang International Circuit"],
-["Grand Prix du Qatar","2027-03-14","Lusail","Qatar","Lusail International Circuit"],
-["Grand Prix du Brésil","2027-04-04","Goiânia","Brésil","Autódromo Internacional de Goiânia"],
-["Grand Prix d’Argentine","2027-04-11","Buenos Aires","Argentine","Autódromo Oscar y Juan Gálvez"],
-["Grand Prix des Amériques","2027-04-25","Austin","États-Unis","Circuit of the Americas"],
-["Grand Prix d’Espagne","2027-05-09","Jerez","Espagne","Circuito de Jerez"],
-["Grand Prix de France","2027-05-16","Le Mans","France","Circuit Bugatti"],
-["Grand Prix d’Italie","2027-05-30","Mugello","Italie","Autodromo Internazionale del Mugello"],
-["Grand Prix de Catalogne","2027-06-13","Barcelone","Espagne","Circuit de Barcelona-Catalunya"],
-["Grand Prix des Pays-Bas","2027-06-27","Assen","Pays-Bas","TT Circuit Assen"],
-["Grand Prix d’Allemagne","2027-07-11","Hohenstein-Ernstthal","Allemagne","Sachsenring"],
-["Grand Prix de Tchéquie","2027-07-18","Brno","Tchéquie","Automotodrom Brno"],
-["Grand Prix de Grande-Bretagne","2027-08-15","Silverstone","Royaume-Uni","Silverstone Circuit"],
-["Grand Prix d’Autriche","2027-08-29","Spielberg","Autriche","Red Bull Ring"],
-["Grand Prix de Saint-Marin","2027-09-12","Misano","Italie","Misano World Circuit"],
-["Grand Prix d’Aragon","2027-09-19","Alcañiz","Espagne","MotorLand Aragón"],
-["Grand Prix du Portugal","2027-10-03","Portimão","Portugal","Autódromo Internacional do Algarve"],
-["Grand Prix du Japon","2027-10-17","Motegi","Japon","Mobility Resort Motegi"],
-["Grand Prix de Malaisie","2027-10-24","Sepang","Malaisie","Sepang International Circuit"],
-["Grand Prix d’Indonésie","2027-10-31","Mandalika","Indonésie","Pertamina Mandalika Circuit"],
-["Grand Prix d’Australie","2027-11-14","Adélaïde","Australie","Adelaide Street Circuit"],
-["Grand Prix de Valence","2027-11-28","Valence","Espagne","Circuit Ricardo Tormo"]
-].map((e,i)=>({name:e[0],start:e[1],city:e[2],country:e[3],venue:e[4],round:i+1}));
+["Grand Prix de Thaïlande","2027-03-05","2027-03-07","Buriram","Thaïlande","Chang International Circuit"],
+["Grand Prix du Qatar","2027-03-12","2027-03-14","Lusail","Qatar","Lusail International Circuit"],
+["Grand Prix du Brésil","2027-04-02","2027-04-04","Goiânia","Brésil","Autódromo Internacional de Goiânia – Ayrton Senna"],
+["Grand Prix d’Argentine","2027-04-09","2027-04-11","Buenos Aires","Argentine","Autódromo Oscar y Juan Gálvez"],
+["Grand Prix des Amériques","2027-04-23","2027-04-25","Austin","États-Unis","Circuit of the Americas"],
+["Grand Prix d’Espagne","2027-05-07","2027-05-09","Jerez","Espagne","Circuito de Jerez - Ángel Nieto"],
+["Grand Prix de France","2027-05-14","2027-05-16","Le Mans","France","Le Mans"],
+["Grand Prix d’Italie","2027-05-28","2027-05-30","Mugello","Italie","Autodromo Internazionale del Mugello"],
+["Grand Prix de Catalogne","2027-06-11","2027-06-13","Barcelone","Espagne","Circuit de Barcelona-Catalunya"],
+["Grand Prix des Pays-Bas","2027-06-25","2027-06-27","Assen","Pays-Bas","TT Circuit Assen"],
+["Grand Prix d’Allemagne","2027-07-09","2027-07-11","Hohenstein-Ernstthal","Allemagne","Sachsenring"],
+["Grand Prix de Tchéquie","2027-07-16","2027-07-18","Brno","Tchéquie","Autodrom Brno"],
+["Grand Prix de Grande-Bretagne","2027-08-13","2027-08-15","Silverstone","Royaume-Uni","Silverstone Circuit"],
+["Grand Prix d’Autriche","2027-08-27","2027-08-29","Spielberg","Autriche","Red Bull Ring - Spielberg"],
+["Grand Prix de Saint-Marin","2027-09-10","2027-09-12","Misano","Italie","Misano World Circuit Marco Simoncelli"],
+["Grand Prix d’Aragon","2027-09-17","2027-09-19","Alcañiz","Espagne","MotorLand Aragón"],
+["Grand Prix du Portugal","2027-10-01","2027-10-03","Portimão","Portugal","Autódromo Internacional do Algarve"],
+["Grand Prix du Japon","2027-10-15","2027-10-17","Motegi","Japon","Mobility Resort Motegi"],
+["Grand Prix de Malaisie","2027-10-22","2027-10-24","Sepang","Malaisie","Petronas Sepang International Circuit"],
+["Grand Prix d’Indonésie","2027-10-29","2027-10-31","Mandalika","Indonésie","Pertamina Mandalika International Circuit"],
+["Grand Prix d’Australie","2027-11-12","2027-11-14","Adélaïde","Australie","Adelaide Street Circuit"],
+["Grand Prix de Valence","2027-11-26","2027-11-28","Valence","Espagne","Circuit Ricardo Tormo"]
+].map((e,i)=>({name:e[0],start:e[1],end:e[2],city:e[3],country:e[4],venue:e[5],round:i+1}));
 function formatEventRange(start,end){
 const opts={day:"numeric",month:"long",year:"numeric",timeZone:"UTC"};
 const a=new Date(start+"T12:00:00Z").toLocaleDateString(languageLocales[currentLanguage],opts);
@@ -1581,7 +1581,7 @@ const c=tennis.lastElementChild;c.dataset.destination=[e.venue,e.city,e.country]
 });
 const upcoming=motoGpEvents.filter(e=>new Date(e.start+"T23:59:59Z")>=new Date());
 upcoming.forEach(e=>{
-createCard(moto,e.name,formatEventRange(e.start,e.start)+" • 🏁 "+e.venue+" • "+e.city+", "+e.country,"https://www.motogp.com/en/calendar",t("eventPlanTrip"));
+createCard(moto,e.name,formatEventRange(e.start,e.end)+" • 🏁 "+e.venue+" • "+e.city+", "+e.country,"https://www.motogp.com/en/calendar",t("eventPlanTrip"));
 const c=moto.lastElementChild;c.dataset.destination=[e.venue,e.city,e.country].join(", ");c.dataset.date=e.start;c.dataset.ticketQuery="MotoGP official tickets "+e.name+" 2027";addVenuePhoto(c,e.venue,"🏍️",e.city,e.country,"circuit");
 });
 document.getElementById("tennisStatus").textContent=tennis.children.length+" "+(currentLanguage==="fr"?"tournois à venir":currentLanguage==="es"?"torneos próximos":currentLanguage==="it"?"tornei in programma":"upcoming tournaments");

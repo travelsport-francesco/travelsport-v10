@@ -1360,7 +1360,7 @@ credit.className="event-photo-credit";
 credit.href=chosen.info.descriptionurl||("https://commons.wikimedia.org/wiki/"+encodeURIComponent(chosen.title.replace(/ /g,"_")));
 credit.target="_blank";
 credit.rel="noopener noreferrer";
-credit.textContent=[venue || "Lieu de l’événement",artist ? "Photo : "+artist : "Auteur non indiqué",license].filter(Boolean).join(" · ");
+credit.textContent=venue || "Lieu de l’événement";
 credit.addEventListener("click",event=>event.stopPropagation());
 image.style.display="";
 fallback.replaceWith(credit);

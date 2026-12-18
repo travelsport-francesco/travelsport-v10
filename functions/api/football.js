@@ -60,6 +60,7 @@ export async function onRequest(context) {
     // Cette liste est mise en cache 24 h pour limiter les appels API.
     let teamVenues = {};
     try {
+      const cache = caches.default;
       const teamsCacheKey = new Request(new URL("/__travelsport_cache/football-teams-v1", context.request.url).toString());
       let teamsResponse = await cache.match(teamsCacheKey);
       if (!teamsResponse) {

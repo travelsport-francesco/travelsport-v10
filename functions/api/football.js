@@ -39,7 +39,7 @@ export async function onRequest(context) {
       away: match.awayTeam?.name || "Équipe à confirmer",
       utcDate: match.utcDate,
       venue: match.venue || "",
-      city: match.area?.name || "",
+      city: "",
       country: match.area?.name || ""
     }));
     matches.sort((a, b) => new Date(a.utcDate) - new Date(b.utcDate));

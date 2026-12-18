@@ -10,7 +10,7 @@ export async function onRequest(context) {
   }
 
   const now = Date.now();
-  const cacheKey = "football_calendar_venues_v2";
+  const cacheKey = "football_calendar_venues_v3";
   let saved = null;
   try {
     saved = await kv.get(cacheKey, "json");
@@ -34,7 +34,7 @@ export async function onRequest(context) {
     const today = new Date();
     const dateFrom = today.toISOString().slice(0, 10);
     const future = new Date(today);
-    future.setUTCDate(future.getUTCDate() + 9);
+    future.setUTCDate(future.getUTCDate() + 89);
     const dateTo = future.toISOString().slice(0, 10);
     const url = "https://api.football-data.org/v4/matches?competitions=" +
       encodeURIComponent(competitions.join(",")) + "&status=SCHEDULED&dateFrom=" +

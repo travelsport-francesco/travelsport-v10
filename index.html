@@ -696,7 +696,7 @@ createCard(
 container,
 (match.home || "Équipe") + " - " + (match.away || "Équipe"),
 (leagueNames[match.competition] || match.competition || "")
-o	" • " + formatDate(match.utcDate),
+o	" + " + formatDate(match.utcDate),
 "https://www.google.com/search?q=" +
 encodeURIComponent(
 "billetterie officielle " +

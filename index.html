@@ -1368,8 +1368,16 @@ return "https://www.google.com/search?q=" + encodeURIComponent(query + (route.re
 };
 const buildFlightUrl = () => {
 const route = routeDetails();
-const query = "vols de " + (route.departure ? route.departure + " " : "") + "vers " + route.destination + (route.date ? " le " + route.date : "");
-return "https://www.google.com/travel/flights?q=" + encodeURIComponent(query + (route.returnDate ? " retour " + route.returnDate : ""));
+const destinationParts = route.destination.split(",").map(part => part.trim()).filter(Boolean);
+const arrivalCity = destinationParts.length >= 2
+? destinationParts.slice(-2).join(", ")
+: route.destination;
+const query = "Flights from " + (route.departure || "your location")
++ " to " + arrivalCity
++ (route.date ? " on " + route.date : "")
++ (route.returnDate ? " returning " + route.returnDate : "")
++ (destinationParts.length > 2 ? " nearest airport to " + destinationParts[0] : "");
+return "https://www.google.com/travel/flights?q=" + encodeURIComponent(query);
 };
 const buildCarUrl = () => {
 const route = routeDetails();

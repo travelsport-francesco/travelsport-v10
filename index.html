@@ -165,7 +165,7 @@ margin: -20px -20px 16px;
 border-radius: 14px 14px 0 0;
 background: linear-gradient(135deg, #102d50, #c49a45);
 /* Traitement manga : noir et blanc, encrage et contraste renforcé. */
-filter: grayscale(1) contrast(1.7) brightness(1.08);
+filter: none;
 }
 .event-photo-fallback {
 width: calc(100% + 40px);
@@ -1288,135 +1288,37 @@ container.appendChild(card);
 // =====================================
 // PHOTOS DES STADES ET CIRCUITS
 // =====================================
-async function addVenuePhoto(card, venue, fallbackEmoji, city="", country="", kind="stadium") {
-const fallback=document.createElement("div");
-fallback.className="event-photo-fallback";
-fallback.textContent=fallbackEmoji;
-fallback.setAttribute("aria-label","Illustration du lieu indisponible");
-card.prepend(fallback);
-if(!venue)return;
-
-const isCircuit=kind==="circuit";
-const clean=value=>(value||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-const venueWords=clean(venue).split(/[^a-z0-9]+/).filter(w=>w.length>3);
-const cityWords=clean(city).split(/[^a-z0-9]+/).filter(w=>w.length>3);
-
-const showImage=async(url,sourceTitle,sourceUrl)=>{
-if(!url||!/^https:\/\//i.test(url))return false;
-const image=document.createElement("img");
-image.className="event-photo";
-image.alt="Illustration manga de "+venue+(city?", "+city:"");
-image.loading="eager";
-image.decoding="async";
-image.style.display="none";
-const loaded=await new Promise(resolve=>{
-let settled=false;
-const finish=value=>{if(settled)return;settled=true;resolve(value);};
-image.onload=()=>finish(true);
-image.onerror=()=>finish(false);
-card.insertBefore(image,fallback);
-image.src=url;
-setTimeout(()=>finish(false),10000);
-});
-if(!loaded){image.remove();return false;}
-if(!fallback.isConnected){image.remove();return false;}
-const credit=document.createElement("a");
-credit.className="event-photo-credit";
-credit.href=sourceUrl||"#";
-credit.target="_blank";
-credit.rel="noopener noreferrer";
-credit.textContent=venue;
-credit.title=sourceTitle||venue;
-credit.addEventListener("click",event=>event.stopPropagation());
-image.style.display="";
-fallback.replaceWith(credit);
-image.after(credit);
-return true;
+function addVenuePhoto(card, venue, fallbackEmoji, city="", country="", kind="football") {
+const imageFiles = {
+football: "/assets/football-manga.svg",
+f1: "/assets/f1-manga.svg",
+tennis: "/assets/tennis-manga.svg",
+motogp: "/assets/motogp-manga.svg",
+stadium: "/assets/football-manga.svg",
+circuit: "/assets/f1-manga.svg"
 };
-
-// 1) Source prioritaire : répertoire photo WordPress (CC0, sans clé API).
-const wordpressSearches=[
-'"'+venue+'" '+[city,country].filter(Boolean).join(" "),
-venue+" "+city,
-venue
-].filter(Boolean);
-const triedWordPress=new Set();
-for(const search of wordpressSearches){
-try{
-const params=new URLSearchParams({
-search:search,
-per_page:"20",
-_embed:"wp:featuredmedia"
-});
-const response=await fetch("https://wordpress.org/photos/wp-json/wp/v2/photos?"+params.toString());
-if(!response.ok)continue;
-const items=await response.json();
-if(!Array.isArray(items))continue;
-const ranked=items.map(item=>{
-const media=item._embedded&&item._embedded["wp:featuredmedia"]&&item._embedded["wp:featuredmedia"][0]||{};
-const sizes=media.media_details&&media.media_details.sizes||item.media_details&&item.media_details.sizes||{};
-const imageUrl=(sizes.medium_large&&sizes.medium_large.source_url)||(sizes.large&&sizes.large.source_url)||(sizes.medium&&sizes.medium.source_url)||media.source_url||item.source_url||"";
-const title=(item.title&&item.title.rendered||"")+" "+(item.slug||"");
-const description=(item.content&&item.content.rendered||"")+" "+(item.excerpt&&item.excerpt.rendered||"")+" "+(media.alt_text||"");
-const searchable=clean((title+" "+description).replace(/<[^>]*>/g," "));
-let score=0,venueMatches=0;
-venueWords.forEach(word=>{if(searchable.includes(word)){score+=10;venueMatches++;}});
-cityWords.forEach(word=>{if(searchable.includes(word))score+=2;});
-if(isCircuit&&/circuit|race track|racetrack|grand prix|motorsport|formula|motogp/.test(searchable))score+=3;
-if(!isCircuit&&/stadium|stadion|arena|tennis|court|football/.test(searchable))score+=3;
-return {item,imageUrl,score,venueMatches,searchable};
-}).filter(x=>x.imageUrl&&x.venueMatches>0&&(!venueWords.length||x.venueMatches/venueWords.length>=0.5)).sort((a,b)=>b.score-a.score);
-for(const chosen of ranked){
-if(triedWordPress.has(chosen.imageUrl))continue;
-triedWordPress.add(chosen.imageUrl);
-const title=chosen.item.title&&chosen.item.title.rendered?chosen.item.title.rendered.replace(/<[^>]*>/g,""):"Photo WordPress";
-if(await showImage(chosen.imageUrl,title,chosen.item.link||"https://wordpress.org/photos/"))return;
-}
-}catch(error){/* La source reste facultative : on essaie la suivante. */}
-}
-
-// 2) Secours : Wikimedia Commons, avec contrôle du nom du lieu.
-const searches=[
-'"'+venue+'" '+[city,country].filter(Boolean).join(" "),
-[venue,city,country,isCircuit?"race circuit":"stadium"].filter(Boolean).join(" "),
-'"'+venue+'" '+(isCircuit?"motorsport circuit":"sports stadium tennis arena")
-];
-const triedCommons=new Set();
-for(const search of searches){
-try{
-const params=new URLSearchParams({
-action:"query",generator:"search",gsrsearch:search,gsrnamespace:"6",gsrlimit:"18",
-prop:"imageinfo",iiprop:"url|mime",iiurlwidth:"1000",format:"json",origin:"*"
-});
-const response=await fetch("https://commons.wikimedia.org/w/api.php?"+params.toString());
-if(!response.ok)continue;
-const data=await response.json();
-const pages=data&&data.query&&data.query.pages?Object.values(data.query.pages):[];
-const ranked=pages.map(page=>{
-const info=page.imageinfo&&page.imageinfo[0];
-if(!info||!info.thumburl||!/^image\/(jpeg|png|webp)/i.test(info.mime||""))return null;
-const title=(page.title||"").replace(/^File:/i,"");
-const lower=clean(title);
-let score=0,venueMatches=0;
-venueWords.forEach(word=>{if(lower.includes(word)){score+=8;venueMatches++;}});
-cityWords.forEach(word=>{if(lower.includes(word))score+=2;});
-if(country&&lower.includes(clean(country)))score++;
-const coverage=venueWords.length?venueMatches/venueWords.length:0;
-if(venueMatches===0||coverage<0.5)return null;
-if(isCircuit&&/circuit|race track|racetrack|grand prix|motogp|formula|paddock/i.test(lower))score+=4;
-if(!isCircuit&&/stadium|stadion|arena|tennis|court|roland garros|wimbledon|open/i.test(lower))score+=4;
-if(/logo|map|flag|poster|ticket|diagram|plan|badge|inside view|model/i.test(lower))score-=10;
-return {info,title,score};
-}).filter(Boolean).sort((a,b)=>b.score-a.score);
-for(const chosen of ranked){
-if(triedCommons.has(chosen.info.thumburl))continue;
-triedCommons.add(chosen.info.thumburl);
-if(await showImage(chosen.info.thumburl,chosen.title,chosen.info.descriptionurl||"https://commons.wikimedia.org/"))return;
-}
-}catch(error){continue;}
+const image = document.createElement("img");
+image.className = "event-photo";
+image.src = imageFiles[kind] || imageFiles.football;
+image.alt = "Illustration de " + (venue || "l’événement sportif");
+image.loading = "lazy";
+image.decoding = "async";
+image.onerror = () => {
+image.remove();
+const fallback = document.createElement("div");
+fallback.className = "event-photo-fallback";
+fallback.textContent = fallbackEmoji || "🏟️";
+fallback.setAttribute("aria-label", "Illustration indisponible");
+card.prepend(fallback);
+};
+card.prepend(image);
+if (venue) {
+const caption = document.createElement("span");
+caption.className = "event-photo-credit";
+caption.textContent = venue;
+image.after(caption);
 }
 }
-
 
 // =====================================
 // FORMATAGE DES DATES
@@ -1499,7 +1401,7 @@ match.venue || match.stadium || "",
 "⚽",
 match.city || "",
 match.country || "",
-"stadium"
+"football"
 );
 });
 document.getElementById("footballStatus").textContent =
@@ -1569,7 +1471,7 @@ race.circuit || race.name || "",
 "🏎️",
 race.city || "",
 race.country || "",
-"circuit"
+"f1"
 );
 });
 document.getElementById("f1Status").textContent =
@@ -1622,12 +1524,12 @@ if(!tennis||!moto)return;
 tennis.replaceChildren();moto.replaceChildren();
 grandSlamEvents.filter(e=>new Date(e.end+"T23:59:59Z")>=new Date()).forEach(e=>{
 createCard(tennis,e.name,formatEventRange(e.start,e.end)+" • 🏟️ "+e.venue+" • "+e.city+", "+e.country,"https://www.atptour.com/en/tournaments",t("eventPlanTrip"));
-const c=tennis.lastElementChild;c.dataset.destination=[e.venue,e.city,e.country].join(", ");c.dataset.date=e.start;c.dataset.ticketQuery=e.query;addVenuePhoto(c,e.venue,"🎾",e.city,e.country,"stadium");
+const c=tennis.lastElementChild;c.dataset.destination=[e.venue,e.city,e.country].join(", ");c.dataset.date=e.start;c.dataset.ticketQuery=e.query;addVenuePhoto(c,e.venue,"🎾",e.city,e.country,"tennis");
 });
 const upcoming=motoGpEvents.filter(e=>new Date(e.start+"T23:59:59Z")>=new Date());
 upcoming.forEach(e=>{
 createCard(moto,e.name,formatEventRange(e.start,e.end)+" • 🏁 "+e.venue+" • "+e.city+", "+e.country,"https://www.motogp.com/en/calendar",t("eventPlanTrip"));
-const c=moto.lastElementChild;c.dataset.destination=[e.venue,e.city,e.country].join(", ");c.dataset.date=e.start;c.dataset.ticketQuery="MotoGP official tickets "+e.name+" 2027";addVenuePhoto(c,e.venue,"🏍️",e.city,e.country,"circuit");
+const c=moto.lastElementChild;c.dataset.destination=[e.venue,e.city,e.country].join(", ");c.dataset.date=e.start;c.dataset.ticketQuery="MotoGP official tickets "+e.name+" 2027";addVenuePhoto(c,e.venue,"🏍️",e.city,e.country,"motogp");
 });
 document.getElementById("tennisStatus").textContent=tennis.children.length+" "+(currentLanguage==="fr"?"tournois à venir":currentLanguage==="es"?"torneos próximos":currentLanguage==="it"?"tornei in programma":"upcoming tournaments");
 document.getElementById("motogpStatus").textContent=upcoming.length+" "+(currentLanguage==="fr"?"Grands Prix à venir":currentLanguage==="es"?"Grandes Premios próximos":currentLanguage==="it"?"Gran Premi in programma":"upcoming Grands Prix");

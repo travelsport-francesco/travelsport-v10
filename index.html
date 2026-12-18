@@ -1384,23 +1384,29 @@ return "https://www.google.com/search?q=" + encodeURIComponent(query + (route.re
 };
 const buildFlightUrl = () => {
 const route = routeDetails();
-const destinationText = route.destination.toLowerCase();
+const destinationText = (route.destination + " " + eventTitle).toLowerCase();
 let originCode = "";
-if (/paris/i.test(route.departure)) originCode = parisAirportSelect.value;
-else if (/marseille/i.test(route.departure)) originCode = "MRS";
-else if (/lyon/i.test(route.departure)) originCode = "LYS";
-else if (/nice/i.test(route.departure)) originCode = "NCE";
-else if (/bordeaux/i.test(route.departure)) originCode = "BOD";
-else if (/toulouse/i.test(route.departure)) originCode = "TLS";
-const destinationCode = (/bahra[iï]n|sakhir/i.test(destinationText) || /bahra[iï]n/i.test(eventTitle)) ? "BAH" : "";
-if (originCode && destinationCode && route.date) {
-const returnPart = route.returnDate ? "*"+destinationCode+"."+originCode+"."+route.returnDate : "";
-return "https://www.google.com/travel/flights?hl=fr&gl=FR&curr=EUR#flt=" + originCode + "." + destinationCode + "." + route.date + returnPart;
+if (/paris/i.test(route.departure)) originCode = parisAirportSelect.value.toLowerCase();
+else if (/marseille/i.test(route.departure)) originCode = "mrs";
+else if (/lyon/i.test(route.departure)) originCode = "lys";
+else if (/nice/i.test(route.departure)) originCode = "nce";
+else if (/bordeaux/i.test(route.departure)) originCode = "bod";
+else if (/toulouse/i.test(route.departure)) originCode = "tls";
+const destinationCode = /bahra[iï]n|sakhir/i.test(destinationText) ? "bah" : "";
+const toSkyDate = value => {
+if (!value) return "";
+const parts = value.slice(0,10).split("-");
+return parts.length === 3 ? parts[0].slice(2) + parts[1] + parts[2] : "";
+};
+if (originCode && destinationCode && toSkyDate(route.date)) {
+const depart = toSkyDate(route.date);
+const back = toSkyDate(route.returnDate);
+const datePath = back ? depart + "/" + back + "/" : depart + "/";
+const tripType = back ? "1" : "0";
+return "https://www.skyscanner.fr/transport/flights/" + originCode + "/" + destinationCode + "/" + datePath
++ "?adultsv2=1&cabinclass=economy&rtn=" + tripType + "&currency=EUR&market=FR&locale=fr-FR";
 }
-const query = "Flights to " + route.destination + " from " + (route.departure || "your location")
-+ (route.date ? " on " + route.date : "")
-+ (route.returnDate ? " returning " + route.returnDate : "");
-return "https://www.google.com/travel/flights?q=" + encodeURIComponent(query) + "&hl=fr&gl=FR&curr=EUR";
+return "https://www.skyscanner.fr/transport/flights/";
 };
 const buildCarUrl = () => {
 const route = routeDetails();

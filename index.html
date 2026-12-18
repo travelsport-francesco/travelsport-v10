@@ -303,6 +303,23 @@ margin-top: 20px;
 }
 }
 
+.presentation-section{max-width:1150px;margin:28px auto;padding:42px 34px;background:linear-gradient(145deg,#fffdf8,#f1ece1);border:1px solid rgba(168,134,75,.22);border-radius:22px;box-shadow:0 16px 42px rgba(8,21,34,.07)}
+.presentation-inner{max-width:900px;margin:auto}
+.presentation-eyebrow{display:block;color:#a8864b;font-size:12px;font-weight:800;letter-spacing:2.5px;margin-bottom:12px}
+.presentation-section h2{color:#081522;font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4vw,40px);margin:0 0 8px}
+.presentation-section h3{color:#10283b;margin:25px 0 9px;font-size:20px}
+.presentation-section p{color:#53616c;line-height:1.75}
+.presentation-lead{font-size:18px}
+.presentation-services{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:22px 0}
+.presentation-services article{background:#fff;border:1px solid #e8dfcf;border-radius:16px;padding:18px}
+.presentation-services article span{display:block;font-size:25px;margin-bottom:10px}
+.presentation-services article strong{color:#10283b}
+.presentation-services article p{font-size:14px;margin-bottom:0}
+.presentation-closing{margin-top:22px}
+.presentation-signature{color:#a8864b!important;font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.5px}
+.presentation-link{display:inline-block;margin-top:12px;padding:11px 18px;border-radius:999px;background:#081522;color:#e4c78f;text-decoration:none;font-weight:700}
+.presentation-link:hover{background:#a8864b;color:#081522}
+@media(max-width:600px){.presentation-section{margin:18px 12px;padding:28px 20px}}
 /* =========================================
    TRAVELSPORT — PREMIUM VISUAL REFRESH
    CSS-only refresh: existing IDs, API calls,
@@ -682,6 +699,27 @@ VOYAGE • SPORT • ÉMOTION
       </article>
     </div>
     <p class="home-disclaimer" data-i18n="homeDisclaimer">TravelSport est en préparation : les tarifs affichés sont indicatifs et les réservations s’effectuent auprès des prestataires.</p>
+    <a class="presentation-link" href="#presentation">Découvrir TravelSport</a>
+  </div>
+</section>
+<section id="presentation" class="presentation-section">
+  <div class="presentation-inner">
+    <span class="presentation-eyebrow">QUI SOMMES-NOUS ?</span>
+    <h2>Bienvenue chez TravelSport</h2>
+    <h3>Le sport, votre prochain voyage</h3>
+    <p class="presentation-lead">TravelSport est une plateforme française dédiée aux passionnés de sport qui souhaitent voyager pour vivre les plus grands événements sportifs en France et partout en Europe.</p>
+    <h3>Notre concept</h3>
+    <p>Football, Formule 1, tennis et MotoGP : découvrez les prochains grands événements sportifs et préparez votre déplacement depuis une seule plateforme.</p>
+    <div class="presentation-services">
+      <article><span>🎟️</span><strong>Billets</strong><p>Recherchez des billets pour les événements sportifs.</p></article>
+      <article><span>✈️</span><strong>Transports</strong><p>Explorez les solutions en train, avion ou voiture.</p></article>
+      <article><span>🏨</span><strong>Hébergements</strong><p>Trouvez des hébergements à proximité des événements.</p></article>
+      <article><span>🧳</span><strong>Séjours</strong><p>Découvrez des idées adaptées à différents budgets.</p></article>
+    </div>
+    <h3>Notre ambition</h3>
+    <p>Rendre les voyages sportifs plus simples à organiser et permettre aux passionnés de vivre leur sport au plus près de l'action.</p>
+    <p class="presentation-closing"><strong>Que vous soyez en France ou ailleurs en Europe, votre prochaine aventure sportive commence ici.</strong></p>
+    <p class="presentation-signature">TRAVELSPORT — Le sport, votre prochain voyage.</p>
   </div>
 </section>
 <main>

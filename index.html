@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b35">
+<title>TravelSport – Le sport, votre prochain voyage</title>
+<meta name="description" content="Organisez vos voyages autour des grands événements sportifs : football européen, Formule 1 et bien plus.">
+<style>
+:root {
+--navy: #071b35;
+--navy-light: #102b4c;
+--turquoise: #19c6c2;
+--turquoise-dark: #0da5a2;
+--white: #ffffff;
+--background: #f2f7fa;
+--text: #183047;
+--muted: #64788b;
+--radius: 18px;
+--shadow: 0 8px 25px rgba(7, 27, 53, .09);
+}
+•	{
+o	box-sizing: border-box;
+•	}
+body {
+margin: 0;
+font-family: Arial, Helvetica, sans-serif;
+background: var(--background);
+color: var(--text);
+}
+header {
+background:
+linear-gradient(120deg, rgba(7,27,53,.97), rgba(13,91,111,.90)),
+radial-gradient(circle at top right, #19c6c2, transparent 50%);
+color: white;
+padding: 45px 20px 55px;
+text-align: center;
+}
+.header-top {
+max-width: 1150px;
+margin: auto;
+display: flex;
+justify-content: flex-end;
+}
+.language-select {
+background: rgba(255,255,255,.13);
+color: white;
+border: 1px solid rgba(255,255,255,.35);
+border-radius: 10px;
+padding: 10px 12px;
+font-size: 14px;
+cursor: pointer;
+}
+.language-select option {
+color: #071b35;
+}
+.logo {
+font-size: clamp(30px, 5vw, 48px);
+font-weight: 900;
+letter-spacing: 1px;
+margin: 15px 0 10px;
+}
+header p {
+color: #d7fafa;
+font-size: 18px;
+margin: 0;
+}
+.header-badge {
+display: inline-block;
+margin-top: 22px;
+padding: 9px 16px;
+border: 1px solid rgba(255,255,255,.3);
+border-radius: 30px;
+color: #c9ffff;
+font-size: 13px;
+}
+nav {
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 12px;
+padding: 20px;
+background: white;
+box-shadow: 0 3px 12px rgba(0,0,0,.04);
+}
+button {
+cursor: pointer;
+font-family: inherit;
+}
+nav button {
+border: none;
+border-radius: 30px;
+padding: 13px 24px;
+background: var(--navy);
+color: white;
+font-weight: bold;
+font-size: 15px;
+transition: .2s;
+}
+nav button:hover,
+nav button.active {
+background: var(--turquoise-dark);
+transform: translateY(-2px);
+}
+main {
+max-width: 1150px;
+margin: 35px auto;
+padding: 0 18px;
+}
+section {
+background: white;
+border-radius: var(--radius);
+padding: 28px;
+margin-bottom: 25px;
+box-shadow: var(--shadow);
+}
+section h2 {
+color: var(--navy);
+font-size: 25px;
+margin: 0 0 10px;
+}
+.section-intro {
+color: var(--muted);
+margin-bottom: 24px;
+line-height: 1.6;
+}
+.filters {
+display: flex;
+flex-wrap: wrap;
+gap: 12px;
+margin: 22px 0;
+}
+input,
+select {
+padding: 13px 15px;
+border: 1px solid #dce5ec;
+border-radius: 10px;
+font-size: 15px;
+background: white;
+color: var(--text);
+min-width: 180px;
+flex: 1;
+}
+input:focus,
+select:focus {
+outline: 2px solid var(--turquoise);
+border-color: var(--turquoise);
+}
+.status {
+color: var(--turquoise-dark);
+font-weight: bold;
+margin: 18px 0;
+}
+.grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+gap: 18px;
+margin-top: 20px;
+}
+.card {
+border: 1px solid #e6edf2;
+border-radius: 15px;
+padding: 20px;
+background: #fff;
+transition: .2s;
+display: flex;
+flex-direction: column;
+min-height: 175px;
+}
+.card:hover {
+transform: translateY(-4px);
+box-shadow: var(--shadow);
+border-color: var(--turquoise);
+}
+.card h3 {
+color: var(--navy);
+font-size: 18px;
+margin: 0 0 12px;
+}
+.card p {
+color: var(--muted);
+line-height: 1.5;
+font-size: 14px;
+flex: 1;
+}
+.card a {
+display: inline-block;
+text-decoration: none;
+color: var(--turquoise-dark);
+font-weight: bold;
+margin-top: 10px;
+}
+.card a:hover {
+text-decoration: underline;
+}
+.hidden {
+display: none !important;
+}
+.travel-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 15px;
+margin-top: 22px;
+}
+.travel-link {
+display: block;
+padding: 22px;
+background: var(--navy);
+color: white;
+text-decoration: none;
+border-radius: 14px;
+font-weight: bold;
+text-align: center;
+transition: .2s;
+}
+.travel-link:hover {
+background: var(--turquoise-dark);
+transform: translateY(-3px);
+}
+.other-links {
+display: flex;
+flex-wrap: wrap;
+gap: 12px;
+margin-top: 20px;
+}
+.other-links a {
+color: var(--turquoise-dark);
+background: #e9fafa;
+padding: 12px 17px;
+border-radius: 10px;
+text-decoration: none;
+font-weight: bold;
+}
+.other-links a:hover {
+background: #d4f4f3;
+}
+footer {
+text-align: center;
+background: var(--navy);
+color: #c6d9e8;
+padding: 28px 15px;
+font-size: 13px;
+line-height: 1.8;
+}
+@media (max-width: 600px) {
+header {
+padding: 25px 15px 40px;
+}
+.header-top {
+justify-content: center;
+}
+section {
+padding: 20px 16px;
+}
+input,
+select {
+width: 100%;
+min-width: 100%;
+}
+nav button {
+flex: 1;
+padding: 12px 10px;
+}
+main {
+margin-top: 20px;
+}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="header-top">
+<select id="language" class="language-select"
+aria-label="Choisir la langue">
+<option value="fr">🇫🇷 Français</option>
+<option value="en">🇬🇧 English</option>
+<option value="es">🇪🇸 Español</option>
+<option value="it">🇮🇹 Italiano</option>
+</select>
+</div>
+<div class="logo">🌍 TRAVELSPORT</div>
+<p data-i18n="tagline">Le sport, votre prochain voyage</p>
+<div class="header-badge" data-i18n="badge">
+VOYAGE • SPORT • ÉMOTION
+</div>
+</header>
+<nav>
+<button id="footballButton" class="active"
+onclick="showSport('football')" data-i18n="footballButton">
+⚽ Football
+</button>
+<button id="f1Button"
+onclick="showSport('f1')" data-i18n="f1Button">
+🏎️ Formule 1
+</button>
+</nav>
+<main>
+<!-- FOOTBALL -->
+<section id="football">
+<h2 data-i18n="footballTitle">⚽ Football européen</h2>
+<p class="section-intro" data-i18n="footballIntro">
+Retrouvez les prochains matchs et préparez votre déplacement
+pour vivre le football au plus près.
+</p>
+<div class="filters">
+<input id="search"
+type="search"
+data-i18n-placeholder="searchTeam"
+placeholder="Rechercher une équipe">
+<select id="league">
+<option value="" data-i18n="allLeagues">
+Tous les championnats
+</option>
+<option value="FL1">Ligue 1</option>
+<option value="PL">Premier League</option>
+<option value="PD">Liga</option>
+<option value="SA">Serie A</option>
+<option value="BL1">Bundesliga</option>
+</select>
+<select id="period">
+<option value="30" data-i18n="days30">
+30 prochains jours
+</option>
+<option value="7" data-i18n="days7">
+7 prochains jours
+</option>
+<option value="90" data-i18n="days90">
+90 prochains jours
+</option>
+</select>
+</div>
+<p id="footballStatus" class="status" data-i18n="loadingFootball">
+Chargement des matchs...
+</p>
+<div class="grid" id="matches"></div>
+</section>
+
+<!-- FORMULE 1 -->
+<section id="f1" class="hidden">
+<h2 data-i18n="f1Title">🏎️ Formule 1</h2>
+<p class="section-intro" data-i18n="f1Intro">
+Retrouvez les prochains Grands Prix et organisez votre voyage
+au cœur de la compétition.
+</p>
+<input id="f1search"
+type="search"
+data-i18n-placeholder="searchRace"
+placeholder="Rechercher un Grand Prix ou un pays">
+<p id="f1Status" class="status" data-i18n="loadingF1">
+Chargement du calendrier...
+</p>
+<div class="grid" id="races"></div>
+</section>
+
+<!-- VOYAGE -->
+<section>
+<h2 data-i18n="travelTitle">
+✈️ Préparer votre voyage sportif
+</h2>
+<p class="section-intro" data-i18n="travelIntro">
+Organisez facilement votre déplacement pour assister
+à votre événement sportif préféré.
+</p>
+<div class="travel-grid">
+<a class="travel-link"
+href="https://www.sncf-connect.com/"
+target="_blank" rel="noopener">
+🚆 <span data-i18n="train">Réserver un train</span>
+</a>
+<a class="travel-link"
+href="https://www.booking.com/"
+target="_blank" rel="noopener">
+🏨 <span data-i18n="hotel">Trouver un hôtel</span>
+</a>
+<a class="travel-link"
+href="https://www.blablacar.fr/"
+target="_blank" rel="noopener">
+🚗 <span data-i18n="carpool">Covoiturage</span>
+</a>
+</div>
+</section>
+
+<!-- AUTRES SPORTS -->
+<section>
+<h2 data-i18n="otherSports">🏆 Autres sports</h2>
+<p class="section-intro" data-i18n="otherIntro">
+Découvrez également les grands rendez-vous du tennis
+et du rugby.
+</p>
+<div class="other-links">
+<a href="https://www.atptour.com/en/tournaments"
+target="_blank" rel="noopener">
+🎾 Tennis ATP
+</a>
+<a href="https://www.sixnationsrugby.com/"
+target="_blank" rel="noopener">
+🏉 Rugby Six Nations
+</a>
+</div>
+</section>
+</main>
+<footer>
+<strong>TRAVELSPORT</strong> • <span data-i18n="footer">Football & Formule 1</span>
+<br>
+<span data-i18n="footerTagline">
+Le sport vous fait voyager. TravelSport vous accompagne.
+</span>
+</footer>
+
+<script>
+// =====================================
+// TRAVELSPORT - LANGUES
+// =====================================
+const translations = {
+fr: {
+tagline: "Le sport, votre prochain voyage",
+badge: "VOYAGE • SPORT • ÉMOTION",
+footballButton: "⚽ Football",
+f1Button: "🏎️ Formule 1",
+footballTitle: "⚽ Football européen",
+footballIntro: "Retrouvez les prochains matchs et préparez votre déplacement pour vivre le football au plus près.",
+searchTeam: "Rechercher une équipe",
+allLeagues: "Tous les championnats",
+days30: "30 prochains jours",
+days7: "7 prochains jours",
+days90: "90 prochains jours",
+loadingFootball: "Chargement des matchs...",
+loadingF1: "Chargement du calendrier...",
+f1Title: "🏎️ Formule 1",
+f1Intro: "Retrouvez les prochains Grands Prix et organisez votre voyage au cœur de la compétition.",
+searchRace: "Rechercher un Grand Prix ou un pays",
+travelTitle: "✈️ Préparer votre voyage sportif",
+travelIntro: "Organisez facilement votre déplacement pour assister à votre événement sportif préféré.",
+train: "Réserver un train",
+hotel: "Trouver un hôtel",
+carpool: "Covoiturage",
+otherSports: "🏆 Autres sports",
+otherIntro: "Découvrez également les grands rendez-vous du tennis et du rugby.",
+footer: "Football & Formule 1",
+footerTagline: "Le sport vous fait voyager. TravelSport vous accompagne.",
+loadingError: "Chargement impossible : ",
+matchesAvailable: "matchs disponibles",
+racesAvailable: "Grands Prix disponibles",
+noMatches: "Aucun match pour ces filtres.",
+noRaces: "Aucun Grand Prix disponible.",
+tickets: "🎟️ Rechercher les billets",
+f1Tickets: "🎟️ Calendrier et billetterie F1"
+},
+en: {
+tagline: "Sport is your next journey",
+badge: "TRAVEL • SPORT • EMOTION",
+footballButton: "⚽ Football",
+f1Button: "🏎️ Formula 1",
+footballTitle: "⚽ European Football",
+footballIntro: "Discover upcoming matches and plan your trip to experience football live.",
+searchTeam: "Search for a team",
+allLeagues: "All leagues",
+days30: "Next 30 days",
+days7: "Next 7 days",
+days90: "Next 90 days",
+loadingFootball: "Loading matches...",
+loadingF1: "Loading calendar...",
+f1Title: "🏎️ Formula 1",
+f1Intro: "Discover upcoming Grands Prix and plan your trip to the heart of the competition.",
+searchRace: "Search for a Grand Prix or country",
+travelTitle: "✈️ Plan your sports trip",
+travelIntro: "Easily organize your journey to attend your favourite sporting event.",
+train: "Book a train",
+hotel: "Find a hotel",
+carpool: "Car sharing",
+otherSports: "🏆 Other sports",
+otherIntro: "Discover major tennis and rugby events too.",
+footer: "Football & Formula 1",
+footerTagline: "Sport takes you places. TravelSport is with you.",
+loadingError: "Unable to load: ",
+matchesAvailable: "matches available",
+racesAvailable: "Grands Prix available",
+noMatches: "No matches found for these filters.",
+noRaces: "No Grands Prix available.",
+tickets: "🎟️ Search for tickets",
+f1Tickets: "🎟️ F1 calendar and tickets"
+},
+es: {
+tagline: "El deporte, tu próximo viaje",
+badge: "VIAJE • DEPORTE • EMOCIÓN",
+footballButton: "⚽ Fútbol",
+f1Button: "🏎️ Fórmula 1",
+footballTitle: "⚽ Fútbol europeo",
+footballIntro: "Descubre los próximos partidos y prepara tu viaje para vivir el fútbol en directo.",
+searchTeam: "Buscar un equipo",
+allLeagues: "Todas las ligas",
+days30: "Próximos 30 días",
+days7: "Próximos 7 días",
+days90: "Próximos 90 días",
+loadingFootball: "Cargando partidos...",
+loadingF1: "Cargando calendario...",
+f1Title: "🏎️ Fórmula 1",
+f1Intro: "Descubre los próximos Grandes Premios y organiza tu viaje al corazón de la competición.",
+searchRace: "Buscar un Gran Premio o un país",
+travelTitle: "✈️ Prepara tu viaje deportivo",
+travelIntro: "Organiza fácilmente tu viaje para asistir a tu evento deportivo favorito.",
+train: "Reservar tren",
+hotel: "Encontrar hotel",
+carpool: "Coche compartido",
+otherSports: "🏆 Otros deportes",
+otherIntro: "Descubre también los grandes eventos de tenis y rugby.",
+footer: "Fútbol y Fórmula 1",
+footerTagline: "El deporte te hace viajar. TravelSport te acompaña.",
+loadingError: "No se pudo cargar: ",
+matchesAvailable: "partidos disponibles",
+racesAvailable: "Grandes Premios disponibles",
+noMatches: "No hay partidos con estos filtros.",
+noRaces: "No hay Grandes Premios disponibles.",
+tickets: "🎟️ Buscar entradas",
+f1Tickets: "🎟️ Calendario y entradas F1"
+},
+it: {
+tagline: "Lo sport, il tuo prossimo viaggio",
+badge: "VIAGGIO • SPORT • EMOZIONE",
+footballButton: "⚽ Calcio",
+f1Button: "🏎️ Formula 1",
+footballTitle: "⚽ Calcio europeo",
+footballIntro: "Scopri le prossime partite e organizza il tuo viaggio per vivere il calcio dal vivo.",
+searchTeam: "Cerca una squadra",
+allLeagues: "Tutti i campionati",
+days30: "Prossimi 30 giorni",
+days7: "Prossimi 7 giorni",
+days90: "Prossimi 90 giorni",
+loadingFootball: "Caricamento delle partite...",
+loadingF1: "Caricamento del calendario...",
+f1Title: "🏎️ Formula 1",
+f1Intro: "Scopri i prossimi Gran Premi e organizza il tuo viaggio nel cuore della competizione.",
+searchRace: "Cerca un Gran Premio o un paese",
+travelTitle: "✈️ Organizza il tuo viaggio sportivo",
+travelIntro: "Organizza facilmente il tuo viaggio per assistere al tuo evento sportivo preferito.",
+train: "Prenota un treno",
+hotel: "Trova un hotel",
+carpool: "Car pooling",
+otherSports: "🏆 Altri sport",
+otherIntro: "Scopri anche i grandi eventi di tennis e rugby.",
+footer: "Calcio e Formula 1",
+footerTagline: "Lo sport ti fa viaggiare. TravelSport è al tuo fianco.",
+loadingError: "Impossibile caricare: ",
+matchesAvailable: "partite disponibili",
+racesAvailable: "Gran Premi disponibili",
+noMatches: "Nessuna partita trovata con questi filtri.",
+noRaces: "Nessun Gran Premio disponibile.",
+tickets: "🎟️ Cerca i biglietti",
+f1Tickets: "🎟️ Calendario e biglietti F1"
+}
+};
+
+// =====================================
+// DONNÉES ET CONFIGURATION
+// =====================================
+let footballData = [];
+let f1Data = [];
+let currentLanguage = "fr";
+const leagueNames = {
+FL1: "Ligue 1",
+PL: "Premier League",
+PD: "Liga",
+SA: "Serie A",
+BL1: "Bundesliga"
+};
+const languageLocales = {
+fr: "fr-FR",
+en: "en-GB",
+es: "es-ES",
+it: "it-IT"
+};
+function t(key) {
+return translations[currentLanguage][key]
+|| translations.fr[key]
+|| key;
+}
+
+// =====================================
+// CHANGEMENT DE LANGUE
+// =====================================
+function changeLanguage(language) {
+if (!translations[language]) return;
+currentLanguage = language;
+document.documentElement.lang = language;
+document.querySelectorAll("[data-i18n]").forEach(element => {
+const key = element.dataset.i18n;
+element.textContent = t(key);
+});
+document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+const key = element.dataset.i18nPlaceholder;
+element.placeholder = t(key);
+});
+displayFootball();
+displayF1();
+}
+document.getElementById("language").addEventListener("change", event => {
+changeLanguage(event.target.value);
+});
+
+// =====================================
+// NAVIGATION
+// =====================================
+function showSport(sport) {
+document.getElementById("football").classList.toggle(
+"hidden", sport !== "football"
+);
+document.getElementById("f1").classList.toggle(
+"hidden", sport !== "f1"
+);
+document.getElementById("footballButton").classList.toggle(
+"active", sport === "football"
+);
+document.getElementById("f1Button").classList.toggle(
+"active", sport === "f1"
+);
+}
+
+// =====================================
+// CARTES
+// =====================================
+function createCard(container, title, details, link, label) {
+const card = document.createElement("article");
+card.className = "card";
+const heading = document.createElement("h3");
+heading.textContent = title;
+const description = document.createElement("p");
+description.textContent = details;
+const anchor = document.createElement("a");
+anchor.href = link;
+anchor.target = "_blank";
+anchor.rel = "noopener noreferrer";
+anchor.textContent = label;
+card.append(heading, description, anchor);
+container.appendChild(card);
+}
+
+// =====================================
+// FORMATAGE DES DATES
+// =====================================
+function formatDate(value) {
+const date = new Date(value);
+if (Number.isNaN(date.getTime())) {
+return "";
+}
+return date.toLocaleString(languageLocales[currentLanguage], {
+dateStyle: "full",
+timeStyle: "short",
+timeZone: "Europe/Paris"
+});
+}
+
+// =====================================
+// FOOTBALL
+// =====================================
+async function loadFootball() {
+const status = document.getElementById("footballStatus");
+try {
+const response = await fetch(
+"/api/football",
+{ cache: "no-store" }
+);
+const data = await response.json();
+if (!response.ok) {
+throw new Error(data.error || "Football API error");
+}
+footballData = data.matches || [];
+displayFootball();
+} catch (error) {
+status.textContent = t("loadingError") + error.message;
+}
+}
+
+function displayFootball() {
+const container = document.getElementById("matches");
+container.replaceChildren();
+const search = document.getElementById("search")
+.value.toLowerCase().trim();
+const league = document.getElementById("league").value;
+const days = Number(document.getElementById("period").value);
+const now = Date.now();
+const limit = now + days * 86400000;
+const matches = footballData.filter(match => {
+const date = new Date(match.utcDate).getTime();
+const home = match.home || "";
+const away = match.away || "";
+return date >= now &&
+date <= limit &&
+(!league || match.competition === league) &&
+(home + " " + away).toLowerCase().includes(search);
+});
+matches.sort((a, b) =>
+new Date(a.utcDate) - new Date(b.utcDate)
+);
+matches.slice(0, 90).forEach(match => {
+createCard(
+container,
+(match.home || "Équipe") + " - " + (match.away || "Équipe"),
+(leagueNames[match.competition] || match.competition || "")
+o	" • " + formatDate(match.utcDate),
+"https://www.google.com/search?q=" +
+encodeURIComponent(
+"billetterie officielle " +
+match.home + " " + match.away
+),
+t("tickets")
+);
+});
+document.getElementById("footballStatus").textContent =
+matches.length + " " + t("matchesAvailable");
+if (!matches.length) {
+container.textContent = t("noMatches");
+}
+}
+
+// =====================================
+// FORMULE 1
+// =====================================
+async function loadF1() {
+const status = document.getElementById("f1Status");
+try {
+const response = await fetch(
+"/api/f1",
+{ cache: "no-store" }
+);
+const data = await response.json();
+if (!response.ok) {
+throw new Error(data.error || "F1 API error");
+}
+f1Data = data.races || [];
+displayF1();
+} catch (error) {
+status.textContent = t("loadingError") + error.message;
+}
+}
+
+function displayF1() {
+const container = document.getElementById("races");
+container.replaceChildren();
+const search = document.getElementById("f1search")
+.value.toLowerCase().trim();
+const now = Date.now();
+const races = f1Data.filter(race => {
+const text = (
+(race.name || "") + " " +
+(race.country || "") + " " +
+(race.city || "") + " " +
+(race.circuit || "")
+).toLowerCase();
+return new Date(race.utcDate).getTime() >= now &&
+text.includes(search);
+});
+races.sort((a, b) =>
+new Date(a.utcDate) - new Date(b.utcDate)
+);
+races.forEach(race => {
+createCard(
+container,
+race.name || "Grand Prix",
+(race.circuit || "") + " • " +
+(race.country || "") + " • " +
+formatDate(race.utcDate),
+"https://www.formula1.com/en/racing",
+t("f1Tickets")
+);
+});
+document.getElementById("f1Status").textContent =
+races.length + " " + t("racesAvailable");
+if (!races.length) {
+container.textContent = t("noRaces");
+}
+}
+
+// =====================================
+// FILTRES ET RECHERCHES
+// =====================================
+document.getElementById("search")
+.addEventListener("input", displayFootball);
+document.getElementById("league")
+.addEventListener("change", displayFootball);
+document.getElementById("period")
+.addEventListener("change", displayFootball);
+document.getElementById("f1search")
+.addEventListener("input", displayF1);
+
+// =====================================
+// DÉMARRAGE
+// =====================================
+loadFootball();
+loadF1();
+</script>
+</body>
+</html>

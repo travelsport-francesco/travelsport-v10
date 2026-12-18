@@ -908,7 +908,13 @@ Le sport vous fait voyager. TravelSport vous accompagne.
 <h2 id="bookingTitle"></h2>
 <p id="bookingSubtitle"></p>
 <label for="bookingDeparture" id="bookingDepartureLabel" style="display:block;margin:0 0 7px;font-size:13px;font-weight:700;color:#152a3b"></label>
-<input id="bookingDeparture" type="text" autocomplete="address-level2" style="width:100%;margin:0 0 16px" />
+<input id="bookingDeparture" type="text" autocomplete="address-level2" style="width:100%;margin:0 0 10px" />
+<label id="bookingParisAirportWrap" for="bookingParisAirport" style="display:none;margin:0 0 16px;font-size:13px;font-weight:700;color:#152a3b">Aéroport de départ à Paris
+<select id="bookingParisAirport" style="display:block;width:100%;margin-top:7px;padding:12px;border:1px solid #c7a66a;border-radius:10px;background:#fff;color:#152a3b">
+<option value="CDG">Paris-Charles-de-Gaulle (CDG)</option>
+<option value="ORY">Paris-Orly (ORY)</option>
+</select>
+</label>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 16px">
 <label for="bookingOutboundDate" style="font-size:13px;font-weight:700;color:#152a3b"><span id="bookingOutboundLabel"></span><input id="bookingOutboundDate" type="date" style="display:block;width:100%;margin-top:7px" /></label>
 <label for="bookingReturnDate" style="font-size:13px;font-weight:700;color:#152a3b"><span id="bookingReturnLabel"></span><input id="bookingReturnDate" type="date" style="display:block;width:100%;margin-top:7px" /></label>
@@ -1253,6 +1259,8 @@ const links = document.getElementById("bookingLinks");
 const disclaimer = document.getElementById("bookingDisclaimer");
 const place = destination || "";
 const departureInput = document.getElementById("bookingDeparture");
+const parisAirportWrap = document.getElementById("bookingParisAirportWrap");
+const parisAirportSelect = document.getElementById("bookingParisAirport");
 const departureLabel = document.getElementById("bookingDepartureLabel");
 const outboundDateInput = document.getElementById("bookingOutboundDate");
 const returnDateInput = document.getElementById("bookingReturnDate");
@@ -1263,7 +1271,15 @@ departureInput.placeholder = t("bookingDeparturePlaceholder");
 outboundDateLabel.textContent = t("bookingOutboundLabel");
 returnDateLabel.textContent = t("bookingReturnLabel");
 returnDateInput.value = "";
-try { departureInput.value = localStorage.getItem("travelsportDepartureCity") || ""; } catch (error) { departureInput.value = ""; }
+try {
+departureInput.value = localStorage.getItem("travelsportDepartureCity") || "";
+parisAirportSelect.value = localStorage.getItem("travelsportParisAirport") || "CDG";
+} catch (error) { departureInput.value = ""; parisAirportSelect.value = "CDG"; }
+const updateParisAirportVisibility = () => {
+const isParis = /paris/i.test(departureInput.value);
+parisAirportWrap.style.display = isParis ? "block" : "none";
+};
+updateParisAirportVisibility();
 const date = eventDate ? new Date(eventDate) : null;
 const dateText = date && !Number.isNaN(date.getTime())
 ? date.toISOString().slice(0,10) : "";
@@ -1368,13 +1384,22 @@ return "https://www.google.com/search?q=" + encodeURIComponent(query + (route.re
 };
 const buildFlightUrl = () => {
 const route = routeDetails();
-const destinationParts = route.destination.split(",").map(part => part.trim()).filter(Boolean);
-const arrivalCity = destinationParts.length >= 2
-? destinationParts.slice(-2).join(", ")
-: route.destination;
-const query = "Flights to " + arrivalCity + " from " + (route.departure || "your location")
+const destinationText = route.destination.toLowerCase();
+let originCode = "";
+if (/paris/i.test(route.departure)) originCode = parisAirportSelect.value;
+else if (/marseille/i.test(route.departure)) originCode = "MRS";
+else if (/lyon/i.test(route.departure)) originCode = "LYS";
+else if (/nice/i.test(route.departure)) originCode = "NCE";
+else if (/bordeaux/i.test(route.departure)) originCode = "BOD";
+else if (/toulouse/i.test(route.departure)) originCode = "TLS";
+const destinationCode = /bahra[iï]n|sakhir/i.test(destinationText) ? "BAH" : "";
+if (originCode && destinationCode && route.date) {
+const returnPart = route.returnDate ? "*"+destinationCode+"."+originCode+"."+route.returnDate : "";
+return "https://www.google.com/travel/flights?hl=fr&gl=FR&curr=EUR#flt=" + originCode + "." + destinationCode + "." + route.date + returnPart;
+}
+const query = "Flights to " + route.destination + " from " + (route.departure || "your location")
 + (route.date ? " on " + route.date : "")
-+ (route.returnDate ? " through " + route.returnDate : "");
++ (route.returnDate ? " returning " + route.returnDate : "");
 return "https://www.google.com/travel/flights?q=" + encodeURIComponent(query) + "&hl=fr&gl=FR&curr=EUR";
 };
 const buildCarUrl = () => {
@@ -1400,6 +1425,11 @@ links.children[4].href = buildHotelUrl();
 };
 departureInput.oninput = () => {
 try { localStorage.setItem("travelsportDepartureCity", departureInput.value.trim()); } catch (error) {}
+updateParisAirportVisibility();
+refreshTravelLinks();
+};
+parisAirportSelect.onchange = () => {
+try { localStorage.setItem("travelsportParisAirport", parisAirportSelect.value); } catch (error) {}
 refreshTravelLinks();
 };
 outboundDateInput.onchange = refreshTravelLinks;

@@ -631,6 +631,39 @@ footer strong { color:#e4c995;letter-spacing:2px; }
 @media(max-width:480px) { .sport-picker { width:100%; margin-top:24px; } .sport-picker-grid { gap:10px; } .sport-tile { height:145px; border-radius:14px; } .sport-tile-label { left:11px; bottom:12px; font-size:14px; } .sport-tile-arrow { right:9px; bottom:9px; width:25px; height:25px; } }
 
 
+/* Visibilité des commandes Accueil et langue sur mobile */
+@media(max-width:600px){
+  .header-top{
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:center!important;
+    flex-wrap:wrap!important;
+    gap:12px!important;
+    width:100%!important;
+    padding:4px 0!important;
+  }
+  header .header-top .home-nav,
+  header .header-top select.language-select{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-height:44px!important;
+    border:2px solid #e4c995!important;
+    border-radius:12px!important;
+    background:#10283e!important;
+    color:#fffdf8!important;
+    padding:10px 15px!important;
+    font-size:14px!important;
+    font-weight:700!important;
+    box-shadow:0 2px 8px rgba(0,0,0,.28)!important;
+    opacity:1!important;
+  }
+  header .header-top select.language-select{
+    appearance:auto!important;
+    -webkit-appearance:menulist!important;
+  }
+}
 /* Correctif centrage mobile TravelSport */
 @media(max-width:600px){
   html,body{width:100%;max-width:100%;overflow-x:hidden}
